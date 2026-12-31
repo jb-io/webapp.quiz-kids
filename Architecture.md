@@ -1,0 +1,55 @@
+# Architektur — webapp.quiz-kids
+
+Stand: 2026-12-31 · React + TypeScript auf framework-freiem Kern
+
+Diese Datei hält die tragenden Entscheidungen fest und wird bei jeder Architekturänderung mit aktualisiert.
+Aufbau und Werkzeuge folgen `webapp.quiz`, es gibt aber keine Abhängigkeit dorthin.
+
+## 1. Zielbild
+
+Kinder von vier bis fünf Jahren spielen gemeinsam als ein Team an einem 12"-Tablet (quer, auch hochkant), auch ohne Netz.
+Sie können nicht lesen: Alles Wichtige wird vorgelesen oder ist ein Bild.
+
+Nicht-Ziel: Wettbewerb, Zeitdruck, Punktabzug, Konten, Server, Frageneditor.
+
+## 2. Entscheidungen
+
+| # | Entscheidung | Begründung | Konsequenz |
+|---|---|---|---|
+| A1 | **Vite + React + TypeScript, Hash-Routen**, `base: './'` | Läuft unter jedem Unterpfad und von der Platte | Keine Sonderfälle für GitHub Pages und `file://` |
+| A2 | **Keine weiteren Laufzeitabhängigkeiten, nichts von fremden Servern** | Muss offline und als Einzeldatei laufen | Töne per WebAudio, Stimme per `speechSynthesis`, Zeichnungen als SVG im Code |
+| A3 | **`src/core` ist pur**: kein DOM, kein React | Regeln und Katalogprüfung sind ohne Browser testbar | `src/app` → `src/core`, nie umgekehrt. Importe mit `.ts`, nur löschbare Syntax |
+| A4 | **Ein Vertrag je Fragetyp** (`src/app/kinds/contract.ts`): Die Ansicht besitzt ihre Bedienung und meldet nur gelöst, Fehlversuch, Teilschritt | 22 sehr verschiedene Bedienungen passen in kein gemeinsames Antwortformat | Spielseite, Stimme, Töne und Belohnung kennen keinen Fragetyp. Neue Typen brauchen Typ, Prüfung, Ansicht, Eintrag in `registry.tsx` und `labels.ts` |
+| A5 | **Fehler kosten nichts.** Nach zwei Fehlversuchen leuchtet die Lösung (`hint`) | Vierjährige sollen jede Aufgabe selbst zu Ende bringen | Ein Stern je gelöster Aufgabe, ein Sticker je Runde |
+| A6 | **Der Fragenkatalog liegt im Repository** (`src/catalog/katalog.json`) und ist Teil der App | Anders als bei `webapp.quiz` sind die Fragen nicht privat; die App ist sofort spielbar | `check:catalog` und die Tests prüfen jede Frage. Eigene Kataloge lassen sich im Elternbereich laden |
+| A7 | **Bilder sind Emojis**, höchstens Unicode Emoji 12, jedes mit gesprochenem Namen | Offline, scharf in jeder Größe, keine Lizenzfragen | Aussehen hängt vom Gerät ab. Puzzle, Suchbilder, Punktebilder sind eigene SVG |
+| A8 | **Offline über eigenen Service Worker und Einzeldatei** `dist/quizkids-offline.html` | Wie `webapp.quiz` | Braucht HTTPS oder `localhost`; die Einzeldatei nicht |
+| A9 | **Prüfbare Lösung im DOM** (Abschnitt 4) | `check:ui` spielt den ganzen Katalog mit echten Touch-Ereignissen durch | Die Attribute sind Teil des Vertrags |
+
+## 3. Aufbau
+
+```
+src/core/          pure Logik: types.ts zuerst lesen
+src/catalog/       katalog.json, 100 Fragen (A6)
+src/app/kinds/     eine Ansicht je Fragetyp, contract.ts, registry.tsx
+src/app/pages/     Start, Spielauswahl, Spiel, Belohnung, Album, Eltern
+src/app/components/ Stimme, Töne, Konfetti, Symbole
+src/app/state/     Einstellungen, Runde, Fortschritt
+src/app/styles/    base.css (Vorgaben), shell.css, kinds-tap.css, kinds-draw.css
+src/sw/            Vorlage des Service Workers (A8)
+scripts/           check-catalog, ui-check, screenshots, chrome (Treiber)
+test/              node:test gegen src/core und den Katalog
+```
+
+## 4. Lösungsattribute für `check:ui`
+
+Koordinaten sind Anteile (0 bis 1) der Breite und Höhe des Elements, das das Attribut trägt.
+
+| Bedienung | Attribute |
+|---|---|
+| Antippen | `data-right` an jedem richtigen, noch offenen Element; nach dem Treffer entfällt es |
+| Paare finden | jede verdeckte Karte trägt `data-pair="<n>"`, gleiche Zahl gehört zusammen |
+| Ziehen | Teil: `data-item="<id>"` und `data-goal="<zone>"`, Ziel: `data-drop="<zone>"`; liegt das Teil richtig, entfällt `data-item` |
+| Schiebepuzzle | das nächste zu schiebende Feld trägt `data-right` |
+| Uhr | Zifferblatt: `data-clock="<Stunde>:<Minute>"` als Ziel; Zeiger: `data-hand="hour"` / `data-hand="minute"`; Knopf zum Bestätigen: `data-confirm` |
+| Labyrinth, Nachspuren | Fläche: `data-strokes="[[[x,y],…],…]"`, jede Liste ist ein Strich mit dem Finger |

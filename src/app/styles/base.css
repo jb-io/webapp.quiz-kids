@@ -1,0 +1,86 @@
+/**
+ * Tokens and shared parts. One look: a sunny meadow, white rounded sheets on
+ * it, big friendly shapes. No dark mode. Sizes are made for the fingers of
+ * four-year-olds on a 12" tablet: nothing tappable is smaller than 72px.
+ */
+
+@font-face {
+  font-family: "Fredoka";
+  src: url("../fonts/fredoka.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --sky: #8fd3ee;
+  --sky-soft: #dff3fb;
+  --grass: #7cc45f;
+  --grass-deep: #4d9440;
+  --sun: #ffc933;
+  --sun-deep: #dd9b00;
+  --berry: #d63f74;
+  --ink: #22304d;
+  --ink-soft: #55627d;
+  --paper: #ffffff;
+  --sunken: #edf4f8;
+  --line: #cfdde6;
+  --good: #1f8a4c;
+  --good-soft: #d9f4e2;
+  --wrong-soft: #ffe9d6;
+  --focus: #1f5fe0;
+
+  --tap: 72px;
+  --radius: 28px;
+  --gap: clamp(12px, 1.8vmin, 24px);
+  /* Emoji first, otherwise some systems draw them in black and white. */
+  --emoji: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+  --display: "Fredoka", "Trebuchet MS", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--sky);
+  color: var(--ink);
+  font: 500 22px/1.35 var(--display);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
+}
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; border: 0; padding: 0; background: none; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 5px solid var(--focus); outline-offset: 3px; }
+
+/** Shared by all question types: fills the stage below the prompt. */
+.kind {
+  width: 100%; height: 100%; min-height: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--gap);
+}
+
+.emoji { font-family: var(--emoji); font-weight: 400; line-height: 1; display: inline-block; }
+
+/** A white card with a picture, number or letter that can be tapped or dragged. */
+.tile {
+  display: grid; place-items: center; min-width: var(--tap); min-height: var(--tap);
+  border-radius: var(--radius); background: var(--paper);
+  box-shadow: 0 6px 0 rgba(34, 48, 77, .18);
+  transition: transform .1s, box-shadow .1s, background .2s;
+}
+button.tile:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 rgba(34, 48, 77, .18); }
+.tile.right { background: var(--good-soft); box-shadow: 0 0 0 6px var(--good); }
+.tile.wrong { background: var(--wrong-soft); animation: wobble .4s; }
+.tile.hint { animation: glow 1.1s ease-in-out infinite alternate; }
+
+@keyframes wobble { 25% { transform: translateX(-9px) rotate(-2deg); } 75% { transform: translateX(9px) rotate(2deg); } }
+@keyframes glow { from { box-shadow: 0 6px 0 rgba(34, 48, 77, .18); } to { box-shadow: 0 0 0 9px var(--sun); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
