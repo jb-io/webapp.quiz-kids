@@ -685,6 +685,9 @@ function part(chrome, name) {
     /** The first touch somewhere: before that browsers do not allow a voice. */
     const wake = () => chrome.tapIn($('main'), 0.5, 0.002);
 
+    // The very first visit fetches several megabytes; from then on they are there at once.
+    await chrome.until("performance.getEntriesByType('resource').some((r) => /fips.*\\.bin/.test(r.name) && r.responseEnd > 0)", 60000);
+    if (await chrome.evaluate("Boolean(navigator.serviceWorker?.controller)")) await chrome.evaluate('navigator.serviceWorker.ready.then(() => true)');
     await device('de');
     // Every prompt, all by itself and completely.
     for (const question of mine) {
