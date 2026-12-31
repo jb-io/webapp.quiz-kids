@@ -24,8 +24,8 @@ const BASE = (process.env.BASE ?? 'http://localhost:3000/').replace(/\/*$/, '/')
 const LOCAL = ['localhost', '127.0.0.1'].includes(new URL(BASE).hostname);
 const SHOTS = process.env.SHOTS;
 const FIRST_PORT = 9360;
-/** So many browsers at a time; more would only wait for each other. */
-const BROWSERS = 6;
+/** So many browsers at a time; more than processor cores would only wait for each other. */
+const BROWSERS = Number(process.env.BROWSERS) || 6;
 const TABLET = [1280, 800, { touch: true }];
 /** Smallest tappable size, like `--tap` in base.css. */
 const MIN_TAP = 72;
@@ -34,6 +34,8 @@ const { questions } = JSON.parse(readFileSync(new URL('../src/catalog/katalog.js
 const scratch = mkdtempSync(join(tmpdir(), 'quizkids-check-'));
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 
+/** Every `of`-th entry: the shares together are the whole list. */
+const shareOf = (list, share, of) => list.filter((_, i) => i % of === share);
 const ofType = (type) => questions.filter((q) => q.type === type);
 /** One question per type: the hardest one has the most things on the screen. */
 const onePerType = QUESTION_TYPES.map((type) => ofType(type).reduce((a, b) => (JSON.stringify(b).length + b.level * 1000 > JSON.stringify(a).length + a.level * 1000 ? b : a)));
@@ -149,7 +151,7 @@ function part(chrome, name) {
   /* ------------------------------------------------------------- catalog */
 
   async function catalog(share, of) {
-    const mine = questions.filter((_, i) => i % of === share);
+    const mine = shareOf(questions, share, of);
     for (const question of mine) {
       await show(question);
       await shot(`${question.type}-${question.id}-1`, 500);
@@ -166,27 +168,29 @@ function part(chrome, name) {
 
   /* --------------------------------------------------------------- sizes */
 
-  async function sizes(width, height) {
+  async function sizes(width, height, share, of) {
+    const mine = shareOf(questions, share, of);
+    const played = shareOf(onePerType, share, of);
     await chrome.view(width, height, { touch: true });
     // The arrangement of every question, the interaction once per type.
-    for (const question of questions) {
+    for (const question of mine) {
       await show(question);
       await fits(`${question.id} bei ${width}x${height}`);
     }
-    for (const question of onePerType) {
+    for (const question of played) {
       await show(question);
       await shot(`${width}x${height}-${question.type}`, 500);
       await play(question);
       await fits(`${question.id} gelöst bei ${width}x${height}`);
     }
-    for (const [page, hash] of [['Start', '#/'], ['Spielauswahl', '#/spiele'], ['Album', '#/album'], ['Elterntor', '#/eltern']]) {
+    for (const [page, hash] of share > 0 ? [] : [['Start', '#/'], ['Spielauswahl', '#/spiele'], ['Album', '#/album'], ['Elterntor', '#/eltern']]) {
       await store('progress', { solved: {}, stars: 123, stickers: STICKERS.map((s) => s.emoji) });
       await open(hash);
       await shot(`${width}x${height}-${page}`, 400);
       await fits(`${page} bei ${width}x${height}`);
     }
     noErrors(`${width}x${height}`);
-    return `${questions.length} Fragen passen, ${onePerType.length} gelöst, Tippziele ab ${MIN_TAP}px`;
+    return `${mine.length} Fragen passen, ${played.length} gelöst, Tippziele ab ${MIN_TAP}px`;
   }
 
   /** The children turn the tablet in the middle of a task. */
@@ -642,7 +646,9 @@ function part(chrome, name) {
 
   /* -------------------------------------------------------------- speech */
 
-  async function speech() {
+  async function speech(share, of) {
+    const mine = shareOf(questions, share, of);
+    const played = shareOf(onePerType, share, of);
     await chrome.before(`(${fakeVoice})(window.name)`);
     /** `kind`: which voice the device has; read by the fake before the page starts. */
     const device = (kind) => chrome.evaluate(`window.name = ${JSON.stringify(kind)}`);
@@ -667,7 +673,7 @@ function part(chrome, name) {
 
     await device('de');
     // Every prompt, all by itself and completely.
-    for (const question of questions) {
+    for (const question of mine) {
       await show(question);
       assert.deepEqual(await log(), [], `${question.id}: Stimme vor der ersten Berührung`);
       await wake();
@@ -677,7 +683,7 @@ function part(chrome, name) {
     }
 
     // Repeat, praise and fact once per type: some views speak themselves.
-    for (const question of onePerType) {
+    for (const question of played) {
       const after = questions.find((q) => q.type === 'yesno' && q.id !== question.id);
       await show(question, { others: [after.id] });
       await wake();
@@ -705,6 +711,9 @@ function part(chrome, name) {
       await hears(spokenText(after), `${question.id}: nächste Aufgabe`);
       assert.equal((await log())[0].end, 'cut');
     }
+
+    const summary = `${mine.length} Aufgaben vorgelesen, ${played.length}-mal wiederholt, gelobt und unterbrochen`;
+    if (share > 0) return summary;
 
     // Wrong picture: its name, then the comfort, both to the end.
     const choice = questions.find((q) => q.id === 'oddone-nicht-essbar');
@@ -777,7 +786,7 @@ function part(chrome, name) {
     await chrome.tap(button('Stimme testen'));
     await device('');
     noErrors('Stimme');
-    return `${questions.length} Aufgaben vorgelesen, ${onePerType.length}-mal wiederholt, gelobt und unterbrochen, Geräte ohne Stimme`;
+    return `${summary}, Geräte ohne Stimme`;
   }
 
   /* -------------------------------------------------------------- device */
@@ -896,11 +905,13 @@ function fakeVoice(kind) {
 
 /* ------------------------------------------------------------------- run */
 
-const SHARES = 4;
-/** Every part is a list of runs, each in its own browser. */
+/** Splits a long part into runs that do not depend on each other. */
+const split = (name, of, run) => Array.from({ length: of }, (_, i) => ({ name: `${name} ${i + 1}/${of}`, run: (p) => run(p, i, of) }));
+/** Every part is a list of runs, each in its own browser. Long ones first: the short ones fill the gaps. */
 const PARTS = {
-  catalog: Array.from({ length: SHARES }, (_, i) => ({ name: `catalog ${i + 1}/${SHARES}`, run: (p) => p.catalog(i, SHARES) })),
-  sizes: [[1180, 740], [1366, 1024], [800, 1180]].map(([w, h]) => ({ name: `sizes ${w}x${h}`, run: (p) => p.sizes(w, h) })),
+  speech: split('speech', 3, (p, i, of) => p.speech(i, of)),
+  sizes: [[1180, 740], [1366, 1024], [800, 1180]].flatMap(([w, h]) => split(`sizes ${w}x${h}`, 2, (p, i, of) => p.sizes(w, h, i, of))),
+  catalog: split('catalog', 6, (p, i, of) => p.catalog(i, of)),
   turn: [{ run: (p) => p.turn() }],
   mouse: [{ view: [1280, 800], run: (p) => p.mouse() }],
   hints: [{ run: (p) => p.hints() }],
@@ -908,7 +919,6 @@ const PARTS = {
   flow: [{ run: (p) => p.flow() }],
   parents: [{ run: (p) => p.parents() }],
   offline: [{ run: (p) => p.offline() }],
-  speech: [{ run: (p) => p.speech() }],
   device: [{ run: (p) => p.device() }],
 };
 

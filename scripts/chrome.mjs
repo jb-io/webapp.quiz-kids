@@ -16,6 +16,9 @@ const running = new Set();
 process.on('exit', () => running.forEach((child) => child.kill()));
 for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => process.exit(1));
 
+/** The published page comes over a real network, which now and then takes its time. */
+const LOADING = 20000;
+
 export const sleep = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
 
 export class Chrome {
@@ -52,8 +55,14 @@ export class Chrome {
     }
     chrome.port = port;
     await chrome.#connect(target);
-    for (const domain of ['Page', 'Runtime', 'Network', 'Log']) await chrome.send(`${domain}.enable`);
-    await chrome.goto(url);
+    try {
+      for (const domain of ['Page', 'Runtime', 'Network', 'Log']) await chrome.send(`${domain}.enable`);
+      await chrome.goto(url);
+    } catch (err) {
+      // Nobody else can close it: the caller never gets hold of this browser.
+      await chrome.close();
+      throw err;
+    }
     return chrome;
   }
 
@@ -112,7 +121,7 @@ export class Chrome {
 
   async goto(url) {
     await this.send('Page.navigate', { url });
-    await this.until('document.readyState === "complete" && document.querySelector("#root")?.childElementCount > 0');
+    await this.until('document.readyState === "complete" && document.querySelector("#root")?.childElementCount > 0', LOADING);
   }
 
   /** Runs `script` in every page before its own scripts, from the next one on. */

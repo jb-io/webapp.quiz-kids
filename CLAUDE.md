@@ -17,6 +17,7 @@ npm run check:ui                            # spielt den ganzen Katalog im echte
 PARTS=flow,speech npm run check:ui          # nur einzelne Teile: catalog sizes turn mouse hints fingers flow parents offline speech device
 SHOTS=<ordner> npm run check:ui             # dazu Bilder jeder Aufgabe, am Anfang und gelöst
 BASE=<url> npm run check:ui                 # andere Adresse, z. B. die veröffentlichte Seite oder `npx vite --port 3120` (StrictMode)
+BROWSERS=8 npm run check:ui                  # mehr Browser gleichzeitig (Vorgabe 6), höchstens so viele wie Prozessorkerne
 npm run screenshots                         # Bilder der README
 ```
 
