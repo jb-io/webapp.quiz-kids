@@ -113,9 +113,12 @@ npm test                # Regeln, Speicherung und Katalog
 npm run check:catalog   # nur der Katalog, mit genauen Meldungen
 npm run build           # dist/ samt Offline-Datei
 npm run preview         # dist/ ausliefern, danach in einem zweiten Terminal:
-npm run check:ui        # spielt alle Aufgaben im echten Chrome durch
+npm run check:ui        # spielt alle Aufgaben im echten Chrome durch, dazu Stimme, Eltern, offline
 npm run screenshots     # erneuert die Bilder dieser Seite
 ```
+
+Einzelne Teile prüft `PARTS=flow,speech npm run check:ui`, Bilder dazu sammelt `SHOTS=<ordner>`, und
+`BASE=https://jb-io.github.io/webapp.quiz-kids/` prüft die veröffentlichte Seite.
 
 Ein Push nach `master` prüft alles und veröffentlicht über `.github/workflows/pages.yml` auf GitHub Pages. Dafür einmalig
 in den Repository-Einstellungen unter *Pages* „GitHub Actions“ wählen. Aufbau und Entscheidungen: `Architecture.md`.

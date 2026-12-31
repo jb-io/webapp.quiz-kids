@@ -104,7 +104,7 @@ export default function Task({ question, seed, intro, header, onSolved, onNext }
         <button type="button" className="bubble" onClick={repeat} aria-label={`Vorlesen: ${question.prompt}`}>
           {done ? <span><strong>{cheer}</strong> {question.fact}</span> : <span>{comfort || question.prompt}</span>}
         </button>
-        {done && <button type="button" className="next" data-next onClick={onNext} aria-label="Weiter"><IconNext /></button>}
+        {done && <button type="button" className="go-on" data-next onClick={onNext} aria-label="Weiter"><IconNext /></button>}
       </div>
 
       <section className="stage" aria-label="Aufgabe">

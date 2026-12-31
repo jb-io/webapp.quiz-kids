@@ -19,7 +19,7 @@ export default function SortView({ question, seed, ...rules }: KindProps<SortQue
     name: pic.name,
     spoken: pic.name,
     render: (inside) => (
-      <span className="place">
+      <span className="bin">
         <span className="sign-post"><Emoji pic={pic} /></span>
         <Grid count={items.length} max={150} gapShare={0.02} className="shelf">
           {items.map((_, i) => inside[i] ?? <span key={i} className="slot" />)}

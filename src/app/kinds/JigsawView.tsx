@@ -163,7 +163,7 @@ export default function JigsawView({ question, seed, done, hint, onSolved, onMis
                   key={id} type="button" aria-label="Puzzleteil" style={place}
                   className={`jigsaw-piece ${chosen === id ? 'chosen' : ''} ${wrong === id ? 'draw-wobble' : ''} ${nextUp === id ? 'glow' : ''} ${drag?.id === id ? 'gone' : ''}`}
                   data-item={id} data-goal={id}
-                  onPointerDown={(event) => { setWrong(null); start(event, id); }}
+                  onPointerDown={(event) => { setWrong(null); middle.current = null; start(event, id); }}
                   onClick={() => { if (!wasDragged()) setChosen(chosen === id ? null : id); }}
                 >
                   {loose(piece, 'tray', scale)}

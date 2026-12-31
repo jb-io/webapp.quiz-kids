@@ -25,7 +25,7 @@ export function emptyProgress(): Progress {
   return { solved: {}, stars: 0, stickers: [] };
 }
 
-export function normalizeSettings(raw: unknown): Settings {
+function normalizeSettings(raw: unknown): Settings {
   const from = asObject(raw);
   const defaults = defaultSettings();
   return {
@@ -39,7 +39,7 @@ export function normalizeSettings(raw: unknown): Settings {
 }
 
 /** null if there is no round or it refers to questions that no longer exist. */
-export function normalizeRound(raw: unknown, questions: readonly Question[]): Round | null {
+function normalizeRound(raw: unknown, questions: readonly Question[]): Round | null {
   const { ids, position, seed, only } = asObject(raw);
   const known = new Set(questions.map((q) => q.id));
   if (!Array.isArray(ids) || ids.length === 0 || new Set(ids).size !== ids.length || !ids.every((id) => known.has(id))) return null;
@@ -47,7 +47,7 @@ export function normalizeRound(raw: unknown, questions: readonly Question[]): Ro
   return { ids, position, seed, only: QUESTION_TYPES.find((type: QuestionType) => type === only) ?? null };
 }
 
-export function normalizeProgress(raw: unknown): Progress {
+function normalizeProgress(raw: unknown): Progress {
   const from = asObject(raw);
   return {
     solved: Object.fromEntries(Object.entries(asObject(from.solved)).filter((entry): entry is [string, number] => isCount(entry[1]))),

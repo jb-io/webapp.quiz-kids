@@ -3,8 +3,6 @@
  * (Architecture.md, A4). The view owns its interaction, the page owns
  * everything around it: prompt, voice, sounds, mistakes, praise, next.
  */
-import type { ComponentType } from 'react';
-
 import type { Question } from '../../core/types.ts';
 
 export interface KindProps<Q extends Question = Question> {
@@ -24,5 +22,3 @@ export interface KindProps<Q extends Question = Question> {
   /** Read something aloud, e.g. the name of a tapped picture. Interrupts running speech. */
   say: (text: string) => void;
 }
-
-export type KindView<Q extends Question = Question> = ComponentType<KindProps<Q>>;

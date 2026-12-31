@@ -26,7 +26,7 @@ Nicht-Ziel: Wettbewerb, Zeitdruck, Punktabzug, Konten, Server, Frageneditor.
 | A8 | **Offline über eigenen Service Worker und Einzeldatei** `dist/quizkids-offline.html` | Wie `webapp.quiz` | Braucht HTTPS oder `localhost`; die Einzeldatei nicht |
 | A9 | **Prüfbare Lösung im DOM** (Abschnitt 4) | `check:ui` spielt den ganzen Katalog mit echten Touch-Ereignissen durch | Die Attribute sind Teil des Vertrags |
 | A10 | **Die Runde rückt beim Lösen vor, nicht bei „Weiter“** (`core/round.ts`); Überspringen tauscht die Aufgabe aus | Neu laden darf keinen Stern kosten und keinen doppelt geben; ein Kind darf nie feststecken | Gibt es keinen Ersatz, wird die Runde kürzer |
-| A11 | **Klicks bei mehreren Fingern** erzeugt `components/touch.ts` | Browser senden `click` nur für den ersten Finger, hier tippen aber mehrere Kinder zugleich | Ersatzklicks tragen `detail: 1` |
+| A11 | **Klicks bei mehreren Fingern** erzeugt `components/touch.ts` | Browser senden `click` nur für den ersten Finger, hier tippen aber mehrere Kinder zugleich | Gilt für `button`, `a` und `[data-drop]`. Ersatzklicks tragen `detail: 1` |
 
 ## 3. Aufbau
 
@@ -42,8 +42,8 @@ src/app/components/ Stimme, Töne, Konfetti, Symbole
 src/app/state/     Einstellungen, Runde, Fortschritt
 src/app/styles/    base.css (Vorgaben), shell.css, kinds-tap.css, kinds-draw.css
 src/sw/            Vorlage des Service Workers (A8)
-scripts/           check-catalog, ui-check, screenshots, chrome (Treiber)
-test/              node:test gegen src/core und den Katalog
+scripts/           check-catalog, ui-check (Teile laufen nebeneinander, je ein Chrome), screenshots, chrome (Treiber)
+test/              node:test gegen src/core, den Katalog und die Klassennamen der Stylesheets
 ```
 
 ## 4. Lösungsattribute für `check:ui`

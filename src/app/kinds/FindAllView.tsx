@@ -29,7 +29,7 @@ export default function FindAllView({ question, seed, done, hint, onSolved, onMi
   const missing = done ? 0 : right.length - found.length;
   return (
     <Stage name="findall">
-      <div className="dots" role="img" aria-label={`Noch ${missing}`}>
+      <div className="tally" role="img" aria-label={`Noch ${missing}`}>
         {right.map((_, i) => <span key={i} className={cls('dot', i < right.length - missing && 'full')} />)}
       </div>
       <Grid count={cards.length} max={300}>

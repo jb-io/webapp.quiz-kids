@@ -9,8 +9,12 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-
 const BROWSERS = ['google-chrome', 'chromium', 'chromium-browser', 'google-chrome-stable'];
+
+/** Interrupted scripts must not leave browsers behind. */
+const running = new Set();
+process.on('exit', () => running.forEach((child) => child.kill()));
+for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => process.exit(1));
 
 export const sleep = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
 
@@ -33,7 +37,7 @@ export class Chrome {
         child.once('error', () => resolve(false));
         setTimeout(() => resolve(true), 300);
       });
-      if (started) { chrome.process = child; break; }
+      if (started) { chrome.process = child; running.add(child); break; }
     }
     if (!chrome.process) throw new Error(`Kein Chrome gefunden (${BROWSERS.join(', ')}).`);
 
@@ -46,18 +50,43 @@ export class Chrome {
         await sleep(150);
       }
     }
-    chrome.ws = new WebSocket(target.webSocketDebuggerUrl);
-    await new Promise((resolve, reject) => { chrome.ws.onopen = resolve; chrome.ws.onerror = reject; });
-    chrome.ws.onmessage = (event) => chrome.#receive(JSON.parse(event.data));
-    for (const domain of ['Page', 'Runtime', 'Network']) await chrome.send(`${domain}.enable`);
+    chrome.port = port;
+    await chrome.#connect(target);
+    for (const domain of ['Page', 'Runtime', 'Network', 'Log']) await chrome.send(`${domain}.enable`);
     await chrome.goto(url);
     return chrome;
+  }
+
+  async #connect({ webSocketDebuggerUrl }) {
+    this.ws = new WebSocket(webSocketDebuggerUrl);
+    await new Promise((resolve, reject) => { this.ws.onopen = resolve; this.ws.onerror = reject; });
+    this.ws.onmessage = (event) => this.#receive(JSON.parse(event.data));
+  }
+
+  /**
+   * Cuts the page and its service worker off the network. The worker is a
+   * target of its own: what is set for the page does not apply to it.
+   */
+  async offline(off) {
+    const conditions = { offline: off, latency: 0, downloadThroughput: off ? 0 : -1, uploadThroughput: off ? 0 : -1 };
+    await this.send('Network.emulateNetworkConditions', conditions);
+    if (off && !this.worker) {
+      const targets = await (await fetch(`http://127.0.0.1:${this.port}/json/list`)).json();
+      this.worker = new Chrome();
+      await this.worker.#connect(targets.find((t) => t.type === 'service_worker'));
+      await this.worker.send('Network.enable');
+    }
+    await this.worker?.send('Network.emulateNetworkConditions', conditions);
   }
 
   #receive(message) {
     if (message.method === 'Runtime.exceptionThrown') this.errors.push(message.params.exceptionDetails.exception?.description ?? 'exception');
     if (message.method === 'Runtime.consoleAPICalled' && message.params.type === 'error') {
       this.errors.push(message.params.args.map((a) => a.value ?? a.description).join(' '));
+    }
+    // Resources that fail to load and refused policies appear here only.
+    if (message.method === 'Log.entryAdded' && message.params.entry.level === 'error') {
+      this.errors.push(`${message.params.entry.text} ${message.params.entry.url ?? ''}`);
     }
     // confirm() would block the page
     if (message.method === 'Page.javascriptDialogOpening') this.send('Page.handleJavaScriptDialog', { accept: true });
@@ -84,6 +113,11 @@ export class Chrome {
   async goto(url) {
     await this.send('Page.navigate', { url });
     await this.until('document.readyState === "complete" && document.querySelector("#root")?.childElementCount > 0');
+  }
+
+  /** Runs `script` in every page before its own scripts, from the next one on. */
+  before(script) {
+    return this.send('Page.addScriptToEvaluateOnNewDocument', { source: script });
   }
 
   async until(expression, ms = 5000) {
@@ -193,8 +227,10 @@ export class Chrome {
   }
 
   async close() {
+    this.worker?.ws.close();
     this.ws.close();
     this.process.kill();
+    running.delete(this.process);
     await sleep(300);
     try { rmSync(this.profile, { recursive: true, force: true }); } catch { /* Chrome still tidies up */ }
   }

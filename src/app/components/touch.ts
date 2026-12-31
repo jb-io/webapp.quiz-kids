@@ -11,7 +11,8 @@ export function supportManyFingers(): void {
   const fingers = new Set<number>();
   const presses = new Map<number, Press>();
   const sent = new WeakMap<Element, number>();
-  const buttonAt = (target: EventTarget | null) => (target as Element | null)?.closest?.<HTMLElement>('button, a') ?? null;
+  /** Places to drop something can be tapped, too, without being buttons. */
+  const buttonAt = (target: EventTarget | null) => (target as Element | null)?.closest?.<HTMLElement>('button, a, [data-drop]') ?? null;
 
   window.addEventListener('pointerdown', (event) => {
     if (event.pointerType !== 'touch') return;

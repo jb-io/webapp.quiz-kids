@@ -15,7 +15,7 @@ let turn = 0;
 let current: SpeechSynthesisUtterance | null = null;
 
 /** Online voices fall silent without a network, so local ones win. */
-export function germanVoice(): SpeechSynthesisVoice | null {
+function germanVoice(): SpeechSynthesisVoice | null {
   const voices = canSpeak ? speechSynthesis.getVoices().filter((v) => /^de\b/i.test(v.lang.replace('_', '-'))) : [];
   return voices.find((v) => v.localService) ?? voices[0] ?? null;
 }

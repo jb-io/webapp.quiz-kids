@@ -72,14 +72,14 @@ h1, h2 { font-weight: 600; line-height: 1.15; }
 .games { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: clamp(10px, 1.6vmin, 18px); }
 @media (orientation: portrait) { .games { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .game {
-  width: 100%; height: 100%; padding: 6px; border-radius: var(--radius); background: var(--tone); color: #fff;
+  container-type: inline-size; width: 100%; height: 100%; padding: 6px; border-radius: var(--radius); background: var(--tone); color: #fff;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
   box-shadow: 0 6px 0 rgba(34, 48, 77, .28); transition: transform .1s, box-shadow .1s;
 }
 .game:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(34, 48, 77, .28); }
 /* A light disc: some emojis are dark themselves. */
 .game .emoji { display: grid; place-items: center; width: 1.62em; aspect-ratio: 1; border-radius: 50%; background: var(--sky-soft); font-size: clamp(38px, 6.4vmin, 70px); }
-.game-name { font-weight: 600; font-size: clamp(18px, 2.3vmin, 25px); line-height: 1.1; hyphens: auto; overflow-wrap: anywhere; }
+.game-name { font-weight: 600; font-size: min(clamp(18px, 2.3vmin, 25px), 10.5cqw); line-height: 1.1; hyphens: auto; overflow-wrap: anywhere; }
 
 /* ----------------------------------------------------------------- game */
 
@@ -106,12 +106,12 @@ h1, h2 { font-weight: 600; line-height: 1.15; }
 .bubble::before { content: ""; position: absolute; left: -17px; top: 50%; margin-top: -14px; border: 14px solid transparent; border-left: 0; border-right: 20px solid var(--paper); }
 .bubble strong { color: var(--good); font-weight: 700; }
 .game-page[data-done="true"] .bubble { font-size: clamp(22px, 3vmin, 34px); }
-.next {
+.go-on {
   flex: none; width: clamp(130px, 18vmin, 190px); height: 100%; border-radius: 36px; display: grid; place-items: center;
   background: var(--good); color: #fff; font-size: clamp(66px, 10vmin, 100px); box-shadow: 0 7px 0 #12613a;
   animation: arrive .4s .5s backwards, beckon 1s 1.4s ease-in-out infinite alternate;
 }
-.next:active { transform: translateY(5px); box-shadow: 0 2px 0 #12613a; }
+.go-on:active { transform: translateY(5px); box-shadow: 0 2px 0 #12613a; }
 @keyframes arrive { from { transform: scale(0); } }
 @keyframes beckon { to { transform: scale(1.06); } }
 

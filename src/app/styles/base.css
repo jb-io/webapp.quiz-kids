@@ -23,6 +23,8 @@
   --ink: #22304d;
   --ink-soft: #55627d;
   --paper: #ffffff;
+  /** Pictures lie on it: stands out from the stage, and white things stand out from it. */
+  --cream: #ffefc9;
   --sunken: #edf4f8;
   --line: #cfdde6;
   --good: #1f8a4c;
@@ -50,6 +52,8 @@ body {
   user-select: none;
   -webkit-touch-callout: none;
   overscroll-behavior: none;
+  /* The font pulls a capital V or T over the space before it: "dieVier". */
+  font-kerning: none;
 }
 h1, h2, h3, p, ul { margin: 0; padding: 0; }
 ul { list-style: none; }

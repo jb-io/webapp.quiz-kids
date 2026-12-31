@@ -34,10 +34,11 @@ export default function ClockView({ question, seed, done, hint, onSolved, onMist
   const face = useRef<SVGSVGElement>(null);
   const solved = useOnce(onSolved);
 
-  const [time, getTime, setTime] = useLive<Hands>(() => ({
-    // At least two hours away from the solution.
-    hour: (hour + 2 + Math.floor(createRng(seed)() * 9)) % 12, minute: 0,
-  }));
+  const [time, getTime, setTime] = useLive<Hands>(() => {
+    // At least two hours away from the solution, and not one hand on top of the other.
+    const hours = Array.from({ length: 9 }, (_, i) => (hour + 2 + i) % 12).filter((h) => h !== 0);
+    return { hour: hours[Math.floor(createRng(seed)() * hours.length)], minute: 0 };
+  });
   /** The hand in the fingers follows them freely and snaps when released. */
   const [held, getHeld, setHeld] = useLive<{ hand: Hand; turn: number } | null>(null);
   /** The hand a tap on the face moves. */
