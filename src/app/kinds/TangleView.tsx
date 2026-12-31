@@ -3,16 +3,12 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { advance, distance, resample, toPath } from '../../core/path.ts';
 import type { Point } from '../../core/path.ts';
 import { createRng, shuffle } from '../../core/random.ts';
-import { buildTangle, linePoints } from '../../core/tangle.ts';
-import type { Pic, TangleQuestion } from '../../core/types.ts';
+import { DEAD_ENDS, buildTangle, linePoints } from '../../core/tangle.ts';
+import type { TangleQuestion } from '../../core/types.ts';
 import type { KindProps } from './contract.ts';
 import { useFinger, useLive, useOnce, useSize } from './finger.ts';
 
 const COLORS = ['#e5404f', '#2a7de1', '#f5b400', '#5a4a8a'];
-/** Nobody wants to get there. */
-const DEAD_ENDS: Pic[] = [
-  { emoji: '📦', name: 'Kiste' }, { emoji: '🕸️', name: 'Spinnennetz' }, { emoji: '🌵', name: 'Kaktus' }, { emoji: '🌧️', name: 'Regenwolke' },
-];
 const RUN_MS = 2600;
 const STEP = 4;
 

@@ -1,6 +1,10 @@
-/** The voice: every text of the app goes through here. Uses the voices of the device. */
+/**
+ * The voice: every text of the app goes through here. Texts of the app are
+ * recorded, the voice of the device steps in for catalogs of one's own.
+ */
 import { useSyncExternalStore } from 'react';
 
+import { playRecording, recordingOf, stopRecording } from './recordings.ts';
 import { unlocked } from './unlock.ts';
 
 const canSpeak = typeof speechSynthesis !== 'undefined';
@@ -8,6 +12,8 @@ const canSpeak = typeof speechSynthesis !== 'undefined';
 const AFTER_CANCEL = 80;
 /** Chrome stops in the middle of long utterances, so longer texts go out in pieces. */
 const MAX_LENGTH = 160;
+/** Between two recorded texts, like taking a breath. */
+const BREATH = 220;
 
 /** Whoever holds the highest number speaks; everybody else has been interrupted. */
 let turn = 0;
@@ -37,20 +43,36 @@ export function useGermanVoice(): SpeechSynthesisVoice | null {
 export async function say(texts: string | string[], delay = 0): Promise<void> {
   turn += 1;
   const mine = turn;
-  if (!canSpeak) return;
-  speechSynthesis.cancel();
+  silence();
   await unlocked;
   await pause(Math.max(delay, AFTER_CANCEL));
-  if (mine === turn && !germanVoice()) await voicesLoaded();
-  for (const piece of [texts].flat().flatMap(pieces)) {
+  for (const text of [texts].flat().filter(Boolean)) {
     if (mine !== turn) return;
+    const recording = await recordingOf(text);
+    if (mine !== turn) return;
+    if (recording) {
+      await playRecording(recording);
+      if (mine === turn) await pause(BREATH);
+    } else if (canSpeak) await deviceSays(text, () => mine === turn);
+  }
+}
+
+async function deviceSays(text: string, wanted: () => boolean): Promise<void> {
+  if (!germanVoice()) await voicesLoaded();
+  for (const piece of pieces(text)) {
+    if (!wanted()) return;
     await utter(piece);
   }
 }
 
+function silence(): void {
+  stopRecording();
+  if (canSpeak) speechSynthesis.cancel();
+}
+
 export function hush(): void {
   turn += 1;
-  if (canSpeak) speechSynthesis.cancel();
+  silence();
 }
 
 // A tablet that is put aside must not go on talking.

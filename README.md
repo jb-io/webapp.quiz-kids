@@ -76,9 +76,11 @@ Der Reglerknopf oben rechts auf der Startseite führt zum Elternbereich. Davor s
 1. <https://jb-io.github.io/webapp.quiz-kids/> im Browser öffnen (Android: Chrome, iPad: Safari).
 2. Im Menü **Zum Startbildschirm hinzufügen** wählen. So startet die App im Vollbild, und der Browser räumt Sterne und Sticker nicht so schnell weg.
 3. Einmal mit Internet starten, danach geht es ohne.
-4. Im Elternbereich **Stimme testen**. Fehlt eine deutsche Stimme:
-   - **Android:** in den Einstellungen nach „Sprachausgabe“ suchen und das deutsche Sprachpaket installieren
-   - **iPad:** Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Deutsch
+
+Fips bringt seine Stimme mit. Nur Fragen aus einem eigenen Katalog liest die Stimme des Tablets. Fehlt dort eine deutsche:
+
+- **Android:** in den Einstellungen nach „Sprachausgabe“ suchen und das deutsche Sprachpaket installieren
+- **iPad:** Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Deutsch
 
 Ganz ohne Server: `npm run build` erzeugt `dist/quizkids-offline.html`. Die Datei läuft per Doppelklick im Browser.
 
@@ -100,6 +102,9 @@ Alle Fragen stehen in `src/catalog/katalog.json`, die Felder jeder Spielart erkl
 `prompt` wird angezeigt und vorgelesen, `spoken` ersetzt ihn beim Vorlesen, `fact` hören die Kinder nach der Lösung.
 `level` 1 ist leicht, 2 schwerer. `npm run check:catalog` prüft den Katalog, `npm run check:catalog -- datei.json` einen eigenen.
 
+Danach nimmt `npm run voice` die neuen Texte auf (Linux, `ffmpeg`; lädt beim ersten Mal rund 140 MB) und legt sie in
+`src/voice/fips.bin` ab.
+
 Ohne Programmieren geht es auch: im Elternbereich den Katalog speichern, die Datei bearbeiten und wieder laden.
 
 ## Entwickeln
@@ -111,6 +116,7 @@ npm install
 npm run dev             # http://localhost:3000
 npm test                # Regeln, Speicherung und Katalog
 npm run check:catalog   # nur der Katalog, mit genauen Meldungen
+npm run voice           # nimmt neue Texte mit Fips’ Stimme auf
 npm run build           # dist/ samt Offline-Datei
 npm run preview         # dist/ ausliefern, danach in einem zweiten Terminal:
 npm run check:ui        # spielt alle Aufgaben im echten Chrome durch, dazu Stimme, Eltern, offline
@@ -124,3 +130,4 @@ Ein Push nach `master` prüft alles und veröffentlicht über `.github/workflows
 in den Repository-Einstellungen unter *Pages* „GitHub Actions“ wählen. Aufbau und Entscheidungen: `Architecture.md`.
 
 Lizenz: GPL-3.0. Die Schrift Fredoka steht unter der SIL Open Font License (`src/app/fonts/OFL.txt`).
+Fips’ Stimme: [Thorsten-Voice](https://github.com/thorstenMueller/Thorsten-Voice) (CC0), gesprochen mit [Piper](https://github.com/rhasspy/piper).

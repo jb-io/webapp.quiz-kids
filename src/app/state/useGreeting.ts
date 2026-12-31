@@ -3,11 +3,12 @@ import { useEffect } from 'react';
 import { hush, say } from '../components/speech.ts';
 import { useStore } from './StateProvider.tsx';
 
-/** Reads a text aloud when the page opens and falls silent when it closes. */
-export function useGreeting(text: string): void {
+/** Reads texts aloud when the page opens and falls silent when it closes. */
+export function useGreeting(...texts: string[]): void {
   const { settings: { autoSpeak } } = useStore();
+  const all = texts.join('\n');
   useEffect(() => {
-    if (autoSpeak) void say(text);
+    if (autoSpeak) void say(all.split('\n'));
     return hush;
-  }, [text, autoSpeak]);
+  }, [all, autoSpeak]);
 }

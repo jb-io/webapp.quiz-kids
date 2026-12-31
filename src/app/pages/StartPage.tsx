@@ -2,15 +2,13 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import { isFinished } from '../../core/round.ts';
+import { HELLO, NOTHING_LEFT } from '../../core/spoken.ts';
 import Fox from '../components/Fox.tsx';
 import FullscreenButton from '../components/FullscreenButton.tsx';
 import { IconPlay, IconSettings } from '../components/Icons.tsx';
 import { hush, say } from '../components/speech.ts';
 import { useGreeting } from '../state/useGreeting.ts';
 import { useStore } from '../state/StateProvider.tsx';
-
-const HELLO = 'Hallo, ich bin Fips! Tippt auf den großen Knopf, dann geht es los.';
-const NOTHING_LEFT = 'Hier gibt es gerade keine Aufgaben. Holt bitte einen Erwachsenen!';
 
 export default function StartPage() {
   const { round, startRound, sound } = useStore();

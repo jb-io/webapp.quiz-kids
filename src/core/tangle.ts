@@ -1,6 +1,12 @@
 /** Tangled lines built from a seed: which hero ends where? */
 import type { Point } from './path.ts';
 import { createRng, shuffle } from './random.ts';
+import type { Pic } from './types.ts';
+
+/** Nobody wants to get there. */
+export const DEAD_ENDS: readonly Pic[] = [
+  { emoji: '📦', name: 'Kiste' }, { emoji: '🕸️', name: 'Spinnennetz' }, { emoji: '🌵', name: 'Kaktus' }, { emoji: '🌧️', name: 'Regenwolke' },
+];
 
 export interface Tangle {
   /** Per line its lane (0 is on top) at every knot, first start, last end. */

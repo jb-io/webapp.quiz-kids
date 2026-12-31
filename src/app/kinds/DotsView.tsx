@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 
+import { countWord } from '../../core/board.ts';
 import { DOT_RADIUS, FIGURES, FIGURE_HEIGHT, FIGURE_WIDTH } from '../../core/figures.ts';
 import { distance, toPath } from '../../core/path.ts';
 import type { Point } from '../../core/path.ts';
@@ -28,7 +29,7 @@ export default function DotsView({ question, done, hint, onSolved, onMistake, on
     setWrong(null);
     if (next === dots.length) { setLoose(null); solved(); return; }
     onStep();
-    say(String(next));
+    say(countWord(next));
   };
 
   const { start } = useFinger({

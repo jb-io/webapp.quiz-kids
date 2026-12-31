@@ -1,12 +1,5 @@
 /** Short, soft synthesised sounds: no audio files, nothing to load (A2). */
-import { unlocked } from './unlock.ts';
-
-let context: AudioContext | null = null;
-void unlocked.then(() => {
-  try {
-    context = new AudioContext();
-  } catch { /* no audio device: the game works without */ }
-});
+import { output } from './audio.ts';
 
 /** [frequency in Hz, start in s, length in s, volume] */
 type Note = [number, number, number, number?];
@@ -23,8 +16,8 @@ const SOUNDS = {
 export type Sound = keyof typeof SOUNDS;
 
 export function play(sound: Sound): void {
+  const context = output();
   if (!context) return;
-  void context.resume();
   for (const [frequency, at, length, volume = 0.12] of SOUNDS[sound] as Note[]) {
     const start = context.currentTime + at;
     const oscillator = context.createOscillator();

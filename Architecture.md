@@ -17,7 +17,7 @@ Nicht-Ziel: Wettbewerb, Zeitdruck, Punktabzug, Konten, Server, Frageneditor.
 | # | Entscheidung | Begründung | Konsequenz |
 |---|---|---|---|
 | A1 | **Vite + React + TypeScript, Hash-Routen**, `base: './'` | Läuft unter jedem Unterpfad und von der Platte | Keine Sonderfälle für GitHub Pages und `file://` |
-| A2 | **Keine weiteren Laufzeitabhängigkeiten, nichts von fremden Servern** | Muss offline und als Einzeldatei laufen | Töne per WebAudio, Stimme per `speechSynthesis`, Zeichnungen als SVG im Code |
+| A2 | **Keine weiteren Laufzeitabhängigkeiten, nichts von fremden Servern** | Muss offline und als Einzeldatei laufen | Töne per WebAudio, Stimme als mitgelieferte Aufnahmen (A12), Zeichnungen als SVG im Code |
 | A3 | **`src/core` ist pur**: kein DOM, kein React | Regeln und Katalogprüfung sind ohne Browser testbar | `src/app` → `src/core`, nie umgekehrt. Importe mit `.ts`, nur löschbare Syntax |
 | A4 | **Ein Vertrag je Fragetyp** (`src/app/kinds/contract.ts`): Die Ansicht besitzt ihre Bedienung und meldet nur gelöst, Fehlversuch, Teilschritt | 22 sehr verschiedene Bedienungen passen in kein gemeinsames Antwortformat | Spielseite, Stimme, Töne und Belohnung kennen keinen Fragetyp. Neue Typen brauchen Typ, Prüfung, Ansicht, Eintrag in `registry.tsx` und `labels.ts` |
 | A5 | **Fehler kosten nichts.** Nach zwei Fehlversuchen leuchtet die Lösung (`hint`) | Vierjährige sollen jede Aufgabe selbst zu Ende bringen | Ein Stern je gelöster Aufgabe, ein Sticker je Runde |
@@ -27,12 +27,15 @@ Nicht-Ziel: Wettbewerb, Zeitdruck, Punktabzug, Konten, Server, Frageneditor.
 | A9 | **Prüfbare Lösung im DOM** (Abschnitt 4) | `check:ui` spielt den ganzen Katalog mit echten Touch-Ereignissen durch | Die Attribute sind Teil des Vertrags |
 | A10 | **Die Runde rückt beim Lösen vor, nicht bei „Weiter“** (`core/round.ts`); Überspringen tauscht die Aufgabe aus | Neu laden darf keinen Stern kosten und keinen doppelt geben; ein Kind darf nie feststecken | Gibt es keinen Ersatz, wird die Runde kürzer |
 | A11 | **Klicks bei mehreren Fingern** erzeugt `components/touch.ts` | Browser senden `click` nur für den ersten Finger, hier tippen aber mehrere Kinder zugleich | Gilt für `button`, `a` und `[data-drop]`. Ersatzklicks tragen `detail: 1` |
+| A12 | **Fips spricht mit Aufnahmen** (`src/voice/fips.bin`, erzeugt von `npm run voice` mit Piper und der freien Stimme „Thorsten“, CC0). Die Gerätestimme liest nur Texte ohne Aufnahme | Gerätestimmen klingen je nach Tablet blechern oder fehlen; alle Sätze der App stehen vorher fest | Jeder Satz muss über `spokenTexts()` in `core/spoken.ts` auffindbar sein, `test/voice.test.ts` meldet fehlende. Eigene Kataloge klingen gemischt. Eine Datei statt 564: ein Abruf, und der Service Worker übernimmt sie bei Updates aus dem alten Cache. Kommt sie beim ersten Besuch nicht binnen 4 s, spricht das Gerät |
 
 ## 3. Aufbau
 
 ```
 src/core/          pure Logik: types.ts zuerst lesen
                    draw.ts, path.ts: SVG-Bausteine und Linien; board.ts: Raster und Anordnung
+                   spoken.ts: alles, was gesprochen wird; voicepack.ts: Format der Aufnahmen (A12)
+src/voice/         fips.bin, erzeugt von scripts/voice.mjs
 src/catalog/       katalog.json, 100 Fragen (A6)
 src/app/kinds/     eine Ansicht je Fragetyp, contract.ts, registry.tsx
                    parts, PickOne, Counting, Board: Bausteine zum Antippen und Ziehen

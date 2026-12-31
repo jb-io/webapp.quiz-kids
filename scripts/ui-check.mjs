@@ -18,6 +18,7 @@ import { pathToFileURL } from 'node:url';
 
 import { QUESTION_TYPES, TYPE_LABELS } from '../src/core/labels.ts';
 import { STICKERS } from '../src/core/round.ts';
+import { readPack } from '../src/core/voicepack.ts';
 import { Chrome, sleep, solve } from './chrome.mjs';
 
 const BASE = (process.env.BASE ?? 'http://localhost:3000/').replace(/\/*$/, '/');
@@ -31,6 +32,15 @@ const TABLET = [1280, 800, { touch: true }];
 const MIN_TAP = 72;
 
 const { questions } = JSON.parse(readFileSync(new URL('../src/catalog/katalog.json', import.meta.url), 'utf8'));
+const pack = readPack(new Uint8Array(readFileSync(new URL('../src/voice/fips.bin', import.meta.url))).buffer);
+/** Runs in the page, too: tells recordings apart by their data. */
+function clipKey(bytes) {
+  let sum = bytes.length;
+  for (const byte of bytes) sum = (Math.imul(sum, 31) + byte) >>> 0;
+  return sum;
+}
+const CLIPS = Object.fromEntries(pack.texts.map((text) => [clipKey(pack.clip(text)), text]));
+assert.equal(Object.keys(CLIPS).length, pack.texts.length, 'jede Aufnahme ist unverwechselbar');
 const scratch = mkdtempSync(join(tmpdir(), 'quizkids-check-'));
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 
@@ -121,8 +131,9 @@ function part(chrome, name) {
   const noErrors = (what) => assert.deepEqual(chrome.errors, [], `${what}: Fehler in der Konsole`);
 
   /** Opens a question on the real game page, in a round of its own. */
-  const show = async (question, { settings, others = [], seed = 7 } = {}) => {
+  const show = async (question, { settings, catalog: own, others = [], seed = 7 } = {}) => {
     await chrome.evaluate('localStorage.clear()');
+    if (own) await store('catalog', own);
     if (settings) await store('settings', settings);
     await store('round', { ids: [question.id, ...others], position: 0, seed, only: null });
     await open('#/spiel');
@@ -613,10 +624,13 @@ function part(chrome, name) {
   /* ------------------------------------------------------------- offline */
 
   async function offline() {
+    await chrome.before(FAKE_VOICE);
+    const fips = (what) => chrome.until("window.spoken.some((e) => e.voice === 'Fips' && e.end === 'done')").catch(() => assert.fail(`${what}: Fips ist stumm`));
     const playOne = async (what) => {
       await chrome.tap($('.go'));
       await chrome.until($('.game-page'));
       await solve(chrome, DONE);
+      await fips(what);
       assert.ok(await chrome.evaluate('document.fonts.load("20px Fredoka").then((f) => f.length === 1)'), `${what}: Schrift fehlt`);
     };
     await open('#/');
@@ -649,7 +663,7 @@ function part(chrome, name) {
   async function speech(share, of) {
     const mine = shareOf(questions, share, of);
     const played = shareOf(onePerType, share, of);
-    await chrome.before(`(${fakeVoice})(window.name)`);
+    await chrome.before(FAKE_VOICE);
     /** `kind`: which voice the device has; read by the fake before the page starts. */
     const device = (kind) => chrome.evaluate(`window.name = ${JSON.stringify(kind)}`);
     const log = () => chrome.evaluate('window.spoken');
@@ -679,7 +693,7 @@ function part(chrome, name) {
       await wake();
       await hears(spokenText(question), question.id);
       const [{ lang, voice }] = await log();
-      assert.deepEqual([lang, voice], ['de-DE', 'Anna'], 'deutsche Stimme ohne Netz');
+      assert.deepEqual([lang, voice], [null, 'Fips'], `${question.id}: Aufnahme`);
     }
 
     // Repeat, praise and fact once per type: some views speak themselves.
@@ -753,13 +767,47 @@ function part(chrome, name) {
     await solve(chrome, DONE);
     await silent('autoSpeak aus: kein Lob', 1500);
 
+    // Real recordings: every one can be decoded and is neither empty nor endless.
+    const lengths = await chrome.evaluate(`(async () => {
+      const url = performance.getEntriesByType('resource').find((r) => /fips.*\\.bin/.test(r.name)).name;
+      const data = await (await fetch(url)).arrayBuffer();
+      const size = new DataView(data).getUint32(0, true);
+      const { clips } = JSON.parse(new TextDecoder().decode(new Uint8Array(data, 4, size)));
+      const context = new OfflineAudioContext(1, 1, 22050);
+      return Promise.all(Object.entries(clips).map(async ([text, [at, length]]) => {
+        const start = 4 + size + at;
+        return [text, (await window.realDecode.call(context, data.slice(start, start + length))).duration];
+      }));
+    })()`);
+    assert.equal(lengths.length, pack.texts.length);
+    for (const [text, seconds] of lengths) assert.ok(seconds > 0.2 && seconds < 1.5 + text.length * 0.13, `„${text}“ dauert ${seconds.toFixed(1)} s`);
+
+    // A catalog of one's own has no recordings: the device reads it, Fips praises.
+    const own = { ...quiet, id: 'eigene-aepfel', prompt: 'Unsere Äpfel. Wie viele sind es?', fact: 'Die sind aus unserem Garten.' };
+    const theirs = { catalog: { version: 1, title: 'Eigene', questions: [own] } };
+    await show(own, theirs);
+    await wake();
+    await hears(own.prompt, 'eigene Frage');
+    assert.deepEqual((await log()).map((e) => [e.lang, e.voice]), [['de-DE', 'Anna']], 'deutsche Stimme ohne Netz');
+    await forget();
+    await solve(chrome, DONE);
+    await chrome.until(`window.spoken.at(-1)?.text.trim() === ${JSON.stringify(own.fact)} && window.spoken.at(-1).end === 'done'`);
+    assert.deepEqual((await log()).slice(-2).map((e) => e.voice), ['Fips', 'Anna'], 'Lob von Fips, Wissenswertes vom Gerät');
+
+    // The recordings cannot be loaded: the device reads everything.
+    await device('nopack');
+    await show(quiet);
+    await wake();
+    await hears(spokenText(quiet), 'ohne Aufnahmen');
+    assert.equal((await log())[0].voice, 'Anna');
+
     // No German voice: the device still tries, the parents are told.
     for (const kind of ['none', 'en']) {
       await device(kind);
-      await show(quiet);
+      await show(own, theirs);
       await wake();
-      await hears(spokenText(quiet), `Stimmen „${kind}“`);
-      assert.deepEqual((await log()).map((e) => [e.lang, e.voice]), [['de-DE', null]]);
+      await hears(own.prompt, `Stimmen „${kind}“`);
+      assert.deepEqual([...new Set((await log()).map((e) => `${e.lang} ${e.voice}`))], ['de-DE null']);
     }
     const voiceNote = async (text) => {
       await open('#/eltern');
@@ -770,20 +818,23 @@ function part(chrome, name) {
     await voiceNote('keine deutsche Stimme');
     // On Android the list arrives late, with an underscore in the language.
     await device('late');
-    await show(quiet);
+    await show(own, theirs);
     await wake();
-    await hears(spokenText(quiet), 'späte Stimmen');
+    await hears(own.prompt, 'späte Stimmen');
     assert.equal((await log())[0].voice, 'Deutsch');
     await voiceNote('Gefunden: Deutsch');
 
-    // No speech at all: the game works in silence.
+    // No voice on the device at all: Fips has his own.
     await device('missing');
     await show(quiet);
     assert.equal(await chrome.evaluate('typeof speechSynthesis'), 'undefined');
-    await chrome.tap(labelled('Vorlesen'));
+    await wake();
+    await hears(spokenText(quiet), 'Gerät ohne Sprachausgabe');
     await play(quiet);
-    await voiceNote('keine deutsche Stimme');
+    await voiceNote('eigene Stimme');
+    await forget();
     await chrome.tap(button('Stimme testen'));
+    await chrome.until("window.spoken.at(-1)?.voice === 'Fips'");
     await device('');
     noErrors('Stimme');
     return `${summary}, Geräte ohne Stimme`;
@@ -855,8 +906,36 @@ function part(chrome, name) {
  * Android at its worst. It is not allowed to speak before the first touch and
  * loses what directly follows `cancel()`.
  */
-function fakeVoice(kind) {
+function fakeVoice(kind, clips, keyOf) {
   window.spoken = [];
+  // Recordings: which one is played, in a fraction of the time.
+  window.realDecode = BaseAudioContext.prototype.decodeAudioData;
+  BaseAudioContext.prototype.decodeAudioData = async (data) => {
+    const text = clips[keyOf(new Uint8Array(data))];
+    if (!text) throw new Error('unbekannte Aufnahme');
+    return Object.assign(new AudioBuffer({ length: 100, sampleRate: 22050 }), { text });
+  };
+  const running = new Map();
+  const end = (source, how) => {
+    if (!running.has(source)) return;
+    const { entry, timer } = running.get(source);
+    clearTimeout(timer);
+    running.delete(source);
+    entry.end = how;
+    source.onended?.(new Event('ended'));
+  };
+  AudioBufferSourceNode.prototype.start = function start() {
+    const { text } = this.buffer;
+    const entry = { text, lang: null, voice: 'Fips', end: navigator.userActivation.hasBeenActive ? null : 'blocked' };
+    window.spoken.push(entry);
+    if (entry.end === null) running.set(this, { entry, timer: setTimeout(() => end(this, 'done'), 60 + text.length * 4) });
+  };
+  AudioBufferSourceNode.prototype.stop = function stop() { end(this, 'cut'); };
+  if (kind === 'nopack') {
+    const load = window.fetch;
+    window.fetch = (url, ...rest) => (/fips.*\.bin/.test(String(url)) ? Promise.reject(new TypeError('kein Netz')) : load(url, ...rest));
+    kind = 'de';
+  }
   const define = (name, value) => Object.defineProperty(window, name, { value, configurable: true, writable: true });
   if (kind === 'missing') { delete window.speechSynthesis; delete window.SpeechSynthesisUtterance; return; }
   const voices = {
@@ -902,6 +981,8 @@ function fakeVoice(kind) {
     },
   }));
 }
+
+const FAKE_VOICE = `(${fakeVoice})(window.name, ${JSON.stringify(CLIPS)}, ${clipKey})`;
 
 /* ------------------------------------------------------------------- run */
 

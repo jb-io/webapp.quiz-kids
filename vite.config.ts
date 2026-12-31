@@ -39,7 +39,7 @@ function writeServiceWorker(dir: string) {
     .replace('__FILES__', JSON.stringify(list, null, 2)));
 }
 
-/** Scripts, styles, font and icon move into the page: file:// cannot load modules. */
+/** Scripts, styles, font, icon and voice move into the page: file:// cannot load modules. */
 function writeStandalone(dir: string) {
   const read = (path: string) => readFileSync(join(dir, path));
   const html = readFileSync(join(dir, 'index.html'), 'utf8')
@@ -54,9 +54,12 @@ function writeStandalone(dir: string) {
       const js = read(path).toString().replaceAll('</script', '<\\/script').replaceAll('<!--', '\\x3C!--');
       return `<script type="module">${js}</script>`;
     });
-  const left = /(?:src|href)="\.\/[^"]*"/.exec(html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ''));
+  const [voice, second] = readdirSync(join(dir, 'assets')).filter((name) => name.endsWith('.bin'));
+  if (!voice || second) throw new Error('Expected exactly one voice pack');
+  const page = html.replace('</body>', () => `<script type="text/plain" id="voice-pack">${read(join('assets', voice)).toString('base64')}</script>\n</body>`);
+  const left = /(?:src|href)="\.\/[^"]*"/.exec(page.replace(/<(script|style)[\s\S]*?<\/\1>/g, ''));
   if (left) throw new Error(`Standalone file still refers to ${left[0]}`);
-  writeFileSync(join(dir, STANDALONE), html);
+  writeFileSync(join(dir, STANDALONE), page);
 }
 
 // Relative base, so the build also runs from a subdirectory; navigation uses

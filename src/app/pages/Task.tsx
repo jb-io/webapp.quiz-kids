@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 
+import { promptText } from '../../core/spoken.ts';
 import type { Question } from '../../core/types.ts';
 import { encourage, praise } from '../components/cheers.ts';
 import Confetti from '../components/Confetti.tsx';
@@ -39,7 +40,7 @@ export default function Task({ question, seed, intro, header, onSolved, onNext }
   const said = useRef({ text: '', at: 0 });
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const done = cheer !== '';
-  const prompt = question.spoken ?? question.prompt;
+  const prompt = promptText(question);
 
   useEffect(() => {
     const texts = [intro, autoSpeak && prompt].filter((t): t is string => Boolean(t));

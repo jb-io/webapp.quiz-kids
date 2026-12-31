@@ -1,18 +1,11 @@
 import { useRef } from 'react';
 
 import { createRng } from '../../core/random.ts';
+import { timeWords } from '../../core/spoken.ts';
 import type { ClockQuestion } from '../../core/types.ts';
 import type { KindProps } from './contract.ts';
 import { useFinger, useLive, useOnce, useSize } from './finger.ts';
 import type { Point } from '../../core/path.ts';
-
-const HOURS = ['zwölf', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf'];
-
-/** "drei Uhr", "halb vier" */
-function timeWords(hour: number, minute: number): string {
-  if (minute === 30) return `halb ${HOURS[(hour + 1) % 12]}`;
-  return hour % 12 === 1 ? 'ein Uhr' : `${HOURS[hour % 12]} Uhr`;
-}
 
 type Hand = 'hour' | 'minute';
 /** Where the handles sit, from the center; the face has a radius of 100. */

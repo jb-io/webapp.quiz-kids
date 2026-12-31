@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 
 import { normalizeCatalog } from '../../core/catalog.ts';
 import { QUESTION_TYPES, TYPE_LABELS } from '../../core/labels.ts';
+import { VOICE_TEST } from '../../core/spoken.ts';
 import { LENGTHS, LEVELS } from '../../core/storage.ts';
 import type { Catalog, Question, QuestionType } from '../../core/types.ts';
 import { IconDown, IconDownload, IconHome, IconPlay, IconSpeaker, IconTrash, IconUpload } from '../components/Icons.tsx';
@@ -53,15 +54,20 @@ function PlaySettings() {
   );
 }
 
+/** Only questions of a catalog of one's own need the voice of the device. */
+const DEVICE_TEXT = 'So klingen eure eigenen Fragen.';
+
 function Voice() {
+  const { ownCatalog } = useStore();
   const voice = useGermanVoice();
   useEffect(() => hush, []);
-  const note = !voice
-    ? 'Auf diesem Gerät ist keine deutsche Stimme eingerichtet. Android: Einstellungen, dort nach „Sprachausgabe“ suchen und das deutsche Sprachpaket installieren. iPad: Einstellungen, Bedienungshilfen, Gesprochene Inhalte, Stimmen. Danach die App neu öffnen.'
+  const device = !voice
+    ? 'Auf diesem Gerät ist aber keine deutsche Stimme eingerichtet. Android: Einstellungen, dort nach „Sprachausgabe“ suchen und das deutsche Sprachpaket installieren. iPad: Einstellungen, Bedienungshilfen, Gesprochene Inhalte, Stimmen. Danach die App neu öffnen.'
     : voice.localService ? `Gefunden: ${voice.name}` : `Gefunden: ${voice.name}. Sie braucht Internet. Für unterwegs in den Geräteeinstellungen das deutsche Sprachpaket installieren.`;
+  const note = ownCatalog ? `Fragen aus dem eigenen Katalog liest die Stimme des Geräts vor. ${device}` : 'Fips hat eine eigene Stimme, auch ohne Internet.';
   return (
-    <Row label="Stimme" note={note} warn={!voice}>
-      <button type="button" className="btn" onClick={() => void say('Hallo, ich bin Fips! Könnt ihr mich gut verstehen?')}><IconSpeaker /> Stimme testen</button>
+    <Row label="Stimme" note={note} warn={ownCatalog && !voice}>
+      <button type="button" className="btn" onClick={() => void say(ownCatalog ? [VOICE_TEST, DEVICE_TEXT] : VOICE_TEST)}><IconSpeaker /> Stimme testen</button>
     </Row>
   );
 }

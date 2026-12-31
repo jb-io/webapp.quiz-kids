@@ -2,20 +2,18 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { STICKERS } from '../../core/round.ts';
+import { albumText } from '../../core/spoken.ts';
 import { IconHome } from '../components/Icons.tsx';
 import { say } from '../components/speech.ts';
 import Star from '../components/Star.tsx';
 import { useGreeting } from '../state/useGreeting.ts';
 import { useStore } from '../state/StateProvider.tsx';
 
-const count = (n: number, one: string, many: string) => (n === 1 ? `einen ${one}` : `${n} ${many}`);
-
 export default function AlbumPage() {
   const { progress: { stars, stickers }, sound } = useStore();
   /** `times` restarts the animation when the same sticker is tapped again. */
   const [touched, setTouched] = useState({ emoji: '', times: 0 });
-  const summary = `Euer Stickeralbum. Ihr habt ${count(stickers.length, 'Sticker', 'Sticker')} und ${count(stars, 'Stern', 'Sterne')}.`;
-  useGreeting(summary);
+  useGreeting(albumText(stickers.length));
 
   const touch = (emoji: string, name: string) => {
     sound('step');

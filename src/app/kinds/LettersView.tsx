@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 
 import { seedFor } from '../../core/board.ts';
 import { createRng, shuffleAway } from '../../core/random.ts';
+import { letterText } from '../../core/spoken.ts';
 import type { LettersQuestion } from '../../core/types.ts';
 import Board from './Board.tsx';
 import type { Zone } from './Board.tsx';
@@ -22,7 +23,7 @@ export default function LettersView({ question, seed, ...rules }: KindProps<Lett
   }));
   return (
     <Stage name="letters">
-      <Board {...rules} pieces={pieces} zones={zones} layout={(all) => all} placedText={(p) => `${p.goal} wie ${p.pic.name}`} />
+      <Board {...rules} pieces={pieces} zones={zones} layout={(all) => all} placedText={(p) => letterText(p.goal, p.pic.name)} />
     </Stage>
   );
 }

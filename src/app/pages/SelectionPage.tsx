@@ -3,17 +3,16 @@ import { Link, useNavigate } from 'react-router-dom';
 
 import { QUESTION_TYPES, TYPE_LABELS } from '../../core/labels.ts';
 import { playable } from '../../core/round.ts';
+import { CHOOSE } from '../../core/spoken.ts';
 import type { QuestionType } from '../../core/types.ts';
 import { IconHome } from '../components/Icons.tsx';
 import { useGreeting } from '../state/useGreeting.ts';
 import { useStore } from '../state/StateProvider.tsx';
 
-const TITLE = 'Was wollt ihr spielen?';
-
 export default function SelectionPage() {
   const { catalog, settings, startRound, sound } = useStore();
   const navigate = useNavigate();
-  useGreeting(TITLE);
+  useGreeting(CHOOSE);
   const types = QUESTION_TYPES.filter((only) => playable(catalog.questions, { ...settings, only }).length > 0);
 
   const choose = (type: QuestionType) => {
@@ -26,7 +25,7 @@ export default function SelectionPage() {
     <main className="page hills selection">
       <header className="bar">
         <Link to="/" className="round-button" aria-label="Zum Start"><IconHome /></Link>
-        <h1 className="grow">{TITLE}</h1>
+        <h1 className="grow">{CHOOSE}</h1>
       </header>
       <ul className="games">
         {types.map((type) => {

@@ -16,8 +16,14 @@ const TIMEOUT = 3000;
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    // Bypass the HTTP cache, otherwise old and new files get mixed.
-    await cache.addAll(FILES.map((url) => new Request(url, { cache: 'reload' })));
+    await Promise.all(FILES.map(async (url) => {
+      // Same checksum in the name, same content: the voice is several megabytes.
+      const asset = url.startsWith('assets/');
+      const known = asset && await caches.match(url);
+      if (known) return cache.put(url, known);
+      // Bypass the HTTP cache, otherwise old and new files get mixed.
+      return cache.add(new Request(url, { cache: asset ? 'default' : 'reload' }));
+    }));
     await self.skipWaiting();
   })());
 });
