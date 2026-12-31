@@ -7,8 +7,6 @@ export default function FullscreenButton() {
     change.catch(() => undefined);
   };
   return (
-    <button type="button" className="round-button" onClick={toggle} title="Vollbild" aria-label="Vollbild">
-      <IconFullscreen />
-    </button>
+    <button type="button" className="round-button quiet" onClick={toggle} aria-label="Vollbild"><IconFullscreen /></button>
   );
 }

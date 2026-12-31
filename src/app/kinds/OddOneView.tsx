@@ -1,7 +1,10 @@
+/** One picture does not belong to the others. */
 import type { OddOneQuestion } from '../../core/types.ts';
 import type { KindProps } from './contract.ts';
+import { Options, usePicOptions } from './PickOne.tsx';
+import { Stage } from './parts.tsx';
 
-// PLACEHOLDER
-export default function OddOneView({ question }: KindProps<OddOneQuestion>) {
-  return <div className="kind">{question.type}</div>;
+export default function OddOneView({ question, seed, ...rules }: KindProps<OddOneQuestion>) {
+  const options = usePicOptions(question.odd, question.same, seed, question.id);
+  return <Stage name="oddone"><Options options={options} max={400} {...rules} /></Stage>;
 }

@@ -1,0 +1,183 @@
+/** Drawn games: puzzles, clock, find the differences, mazes, tracing. */
+
+/* The content is sized after the stage; it must never push the stage itself. */
+.draw { position: relative; touch-action: none; contain: size; }
+.draw svg { display: block; overflow: visible; }
+.draw.beside { flex-direction: row; justify-content: space-between; }
+.draw.below { flex-direction: column; justify-content: space-between; }
+/* Text in drawings is never selected, pictures are never dragged by the browser. */
+.draw img, .draw svg { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
+
+.draw-wobble { animation: draw-wobble .45s; }
+.draw-hop { animation: draw-hop .5s ease-out 4; }
+.draw-glow { fill: none; stroke: var(--sun); stroke-width: 5; animation: draw-glow .7s ease-in-out infinite alternate; }
+@keyframes draw-wobble { 20%, 60% { transform: translateX(-6px) rotate(-2deg); } 40%, 80% { transform: translateX(6px) rotate(2deg); } }
+@keyframes draw-hop { 50% { transform: translateY(-16px); } }
+@keyframes draw-glow { from { opacity: .35; } to { opacity: 1; } }
+@keyframes draw-ring { from { transform: scale(1); opacity: .9; } to { transform: scale(1.45); opacity: 0; } }
+@keyframes draw-pop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.04); } 100% { transform: none; opacity: 1; } }
+
+/* ---------------------------------------------------------------- jigsaw */
+
+.jigsaw-frame { position: relative; flex: none; border-radius: 14px; background: var(--paper); box-shadow: 0 0 0 8px var(--paper), 0 10px 0 6px rgba(34, 48, 77, .16); margin: 0 8px; }
+.jigsaw-frame svg { width: 100%; height: 100%; border-radius: 8px; }
+.jigsaw-frame.done svg { animation: draw-pop .5s; }
+.jigsaw-cell { fill: none; stroke: #93a2bd; stroke-width: 1.6; }
+.jigsaw-over { fill: rgba(255, 201, 51, .45); stroke: var(--sun-deep); stroke-width: 2.5; }
+.jigsaw-edge { fill: none; stroke: rgba(255, 255, 255, .9); stroke-width: 2; }
+.jigsaw-placed { animation: draw-glow .35s; }
+.jigsaw-zones { position: absolute; inset: 0; display: grid; grid-auto-rows: 1fr; }
+.jigsaw-tray { display: grid; align-content: space-evenly; justify-content: space-evenly; align-items: center; justify-items: center; }
+.jigsaw-piece { touch-action: none; transition: transform .15s; }
+.jigsaw-piece.chosen { transform: scale(1.08); filter: drop-shadow(0 0 7px var(--focus)) drop-shadow(0 0 2px var(--focus)); }
+.jigsaw-piece.glow { animation: jigsaw-glow .8s ease-in-out infinite alternate; }
+.jigsaw-piece.gone { opacity: 0; }
+.jigsaw-shadow { fill: rgba(34, 48, 77, .35); }
+.jigsaw-air { position: fixed; inset: 0 auto auto 0; z-index: 50; pointer-events: none; }
+.jigsaw-air svg { display: block; overflow: visible; }
+@keyframes jigsaw-glow { from { filter: drop-shadow(0 0 2px var(--sun)); } to { filter: drop-shadow(0 0 10px var(--sun)) drop-shadow(0 0 4px var(--sun-deep)); } }
+
+/* ----------------------------------------------------------------- slide */
+
+.slide-board { position: relative; flex: none; margin: 10px; border-radius: 18px; background: #40506f; box-shadow: 0 0 0 10px #40506f, 0 16px 0 4px rgba(34, 48, 77, .2); }
+.slide-ground { position: absolute; inset: 3px; border-radius: 12px; background-size: 100% 100%; opacity: .16; }
+.slide-tile { position: absolute; padding: 3px; touch-action: none; transition: left .16s ease-out, top .16s ease-out; }
+.slide-tile.pulled { transition: none; z-index: 1; }
+.slide-picture { display: block; width: 100%; height: 100%; border-radius: 12px; box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .55); }
+.slide-tile.free .slide-picture { box-shadow: inset 0 0 0 5px #fff; }
+.slide-tile.last { animation: draw-pop .6s; }
+.slide-board.done .slide-tile { padding: 0; transition: padding .3s; }
+.slide-board.done .slide-picture { border-radius: 0; box-shadow: none; }
+.slide-board.done { overflow: hidden; }
+.slide-tile.glow .slide-picture { animation: slide-glow .7s ease-in-out infinite alternate; }
+.slide-arrow { position: absolute; width: clamp(38px, 26%, 58px); pointer-events: none; }
+.slide-arrow circle { fill: var(--sun); stroke: #fff; stroke-width: 2; }
+.slide-arrow path { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.slide-model { flex: none; margin: 14px; border-radius: 14px; background: var(--paper); box-shadow: 0 0 0 10px var(--paper), 0 14px 0 4px rgba(34, 48, 77, .16); }
+.slide-model img { display: block; width: 100%; height: 100%; border-radius: 8px; }
+@keyframes slide-glow { from { box-shadow: inset 0 0 0 7px #fff; } to { box-shadow: inset 0 0 0 14px var(--sun), 0 0 18px 6px var(--sun); } }
+
+/* ----------------------------------------------------------------- clock */
+
+.clock.beside { justify-content: center; gap: clamp(24px, 5%, 80px); }
+.clock-face { flex: none; touch-action: none; }
+.clock-rim { fill: #ff9f2e; }
+.clock-face.done .clock-rim { fill: var(--good); }
+.clock-inner { fill: var(--paper); }
+.clock-tick { fill: none; stroke: #9aa8c0; stroke-width: 2.4; stroke-linecap: round; }
+.clock-face text { font: 600 18px var(--display); fill: var(--ink); text-anchor: middle; }
+.clock-hand { transition: transform .3s ease-out; cursor: grab; }
+.clock-hand.held { transition: none; }
+.clock-hand path { fill: none; stroke-linecap: round; }
+.clock-hand.hour { color: #e0364a; }
+.clock-hand.minute { color: #2a72dd; }
+.clock-hand path { stroke: currentColor; }
+.clock-hand .clock-tip { fill: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.clock-grip { fill: currentColor; stroke: #fff; stroke-width: 2.4; }
+.clock-halo { fill: none; stroke: currentColor; stroke-width: 3; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.clock-hand.active .clock-halo { animation: draw-ring 1.5s ease-out infinite; }
+.clock-hand .clock-arrow { stroke: #fff; stroke-width: 3; stroke-linejoin: round; }
+.clock-goal { fill: none; stroke-width: 12; stroke-linecap: round; animation: draw-glow .7s ease-in-out infinite alternate; stroke: #ffd96b; }
+.clock-pin { fill: var(--ink); stroke: #fff; stroke-width: 2; }
+.clock-side { display: flex; align-items: center; justify-content: center; gap: clamp(18px, 4vmin, 44px); }
+.clock.beside .clock-side { flex-direction: column; }
+.clock-pic { padding: 14px 30px 10px; gap: 6px; justify-items: center; }
+.clock-pic .emoji { font-size: clamp(80px, 15vmin, 140px); }
+.clock-digital { font: 600 clamp(38px, 6.4vmin, 56px)/1.1 var(--display); color: var(--ink); font-variant-numeric: tabular-nums; }
+.clock-digital b { font-weight: 600; }
+.clock-digital .hour { color: #d02a3e; }
+.clock-digital .minute { color: #2363c4; }
+.clock-ok { width: clamp(110px, 17vmin, 150px); aspect-ratio: 1; border-radius: 50%; background: var(--good); box-shadow: 0 8px 0 #146236; transition: transform .1s, box-shadow .1s; }
+.clock-ok:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 3px 0 #146236; }
+.clock-ok:disabled { opacity: .45; }
+.clock-ok.glow { animation: clock-glow .7s ease-in-out infinite alternate; }
+.clock-ok path { fill: none; stroke: #fff; stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes clock-glow { from { box-shadow: 0 8px 0 #146236; } to { box-shadow: 0 0 0 12px var(--sun); } }
+
+/* ----------------------------------------------------------- differences */
+
+.differences { gap: 20px; }
+.differences-pictures { display: flex; align-items: center; justify-content: center; }
+.differences-picture { position: relative; flex: none; border-radius: 18px; overflow: hidden; background: var(--paper); box-shadow: 0 6px 0 rgba(34, 48, 77, .18); outline: 6px solid var(--paper); outline-offset: -1px; touch-action: none; cursor: pointer; }
+.differences-picture.done { outline-color: var(--good); }
+.differences-picture img { display: block; width: 100%; height: 100%; }
+.differences-picture svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.differences-shake { animation: draw-shake .35s; }
+.differences-spot { position: absolute; border-radius: 50%; }
+.differences-spot.glow { animation: glow 1s ease-in-out infinite alternate; }
+.differences-mark circle { fill: none; stroke: #fff; stroke-width: 9; }
+.differences-mark circle + circle { stroke: var(--berry); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 100; animation: differences-draw .5s ease-out; }
+.differences-miss { fill: none; stroke: #fff; stroke-width: 4; transform-box: fill-box; transform-origin: center; animation: draw-ring .5s ease-out forwards; }
+.differences-count { display: flex; gap: 16px; flex: none; }
+.differences-count svg { height: 100%; }
+.differences-count circle { fill: rgba(255, 255, 255, .65); stroke: #7b8aa8; stroke-width: 4; stroke-dasharray: 8 7; }
+.differences-count .on { animation: draw-pop .4s; }
+.differences-count .on circle { fill: var(--good); stroke: #fff; stroke-dasharray: none; }
+.differences-count path { fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes draw-shake { 25%, 75% { transform: translateX(-4px); } 50% { transform: translateX(4px); } }
+@keyframes differences-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+
+/* ------------------------------------------------------------------ maze */
+
+.maze-ground { fill: #fbe8bd; }
+.maze-pebbles { stroke: #ecd29a; stroke-width: 9; stroke-linecap: round; }
+.maze-trail { fill: none; stroke: #ff9fb8; stroke-width: 30; stroke-linecap: round; stroke-linejoin: round; }
+.maze-hedge, .maze-hedge-shadow, .maze-hedge-light { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.maze-hedge-shadow { stroke: #2f6d35; stroke-width: 22; transform: translateY(5px); }
+.maze-hedge { stroke: #4aa34a; stroke-width: 22; }
+.maze-hedge-light { stroke: #83cf6c; stroke-width: 7; stroke-dasharray: 1 19; transform: translateY(-3px); }
+.maze-goal { fill: rgba(255, 201, 51, .5); }
+.maze svg.done .maze-goal { fill: var(--good-soft); stroke: var(--good); stroke-width: 5; }
+.maze-pic { font-family: var(--emoji); text-anchor: middle; }
+.maze-hero { transition: transform .13s linear; cursor: grab; }
+.maze-ring { fill: none; stroke: #fff; stroke-width: 7; animation: draw-ring 1.5s ease-out infinite; }
+.maze-help { fill: var(--sun-deep); animation: draw-glow .7s ease-in-out infinite alternate; }
+
+/* ---------------------------------------------------------------- tangle */
+
+.tangle > svg { position: absolute; inset: 0; }
+.tangle-line path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.tangle-line { transition: opacity .3s; }
+.tangle-line.pale { opacity: .22; }
+.tangle-line.tangle-hint { animation: draw-glow .7s ease-in-out infinite alternate; }
+.tangle-traced { stroke: rgba(255, 255, 255, .85); }
+.tangle-hero, .tangle-end { position: absolute; touch-action: none; }
+.tangle-hero { border: 7px solid; }
+.tangle-end:not(.goal) { background: #dfe7ee; }
+.tangle-end.goal { background: #fff3c9; }
+.tangle .pale { opacity: .4; }
+.tangle-runner { position: absolute; left: 0; top: 0; display: grid; place-items: center; pointer-events: none; }
+
+/* ------------------------------------------------------------------ dots */
+
+.dots > svg { border-radius: 26px; overflow: hidden; touch-action: none; box-shadow: 0 0 0 8px var(--paper), 0 14px 0 4px rgba(34, 48, 77, .16); }
+.dots-line { fill: none; stroke: var(--berry); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.dots-line.loose { opacity: .5; }
+.dots-hint { fill: none; stroke: var(--sun-deep); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1 14; animation: draw-glow .7s ease-in-out infinite alternate; }
+.dots-dot circle { fill: #fff; stroke: #40506f; stroke-width: 3; }
+.dots-dot text { font: 600 26px var(--display); fill: var(--ink); text-anchor: middle; pointer-events: none; }
+.dots-dot.on circle { fill: var(--berry); stroke: #fff; }
+.dots-dot.on text { fill: #fff; }
+.dots-dot.next circle { stroke: var(--sun-deep); stroke-width: 4; }
+.dots-dot.next circle.dots-ring { fill: none; stroke: var(--sun); stroke-width: 6; animation: draw-ring 1.4s ease-out infinite; }
+.dots-dot.next circle.draw-glow { fill: none; stroke: var(--sun); stroke-width: 18; }
+.dots-drawing { animation: dots-drawing .9s ease-out; }
+/* The finished picture has its own outlines. */
+.dots svg.done .dots-line { opacity: 0; transition: opacity .6s .5s; }
+@keyframes dots-drawing { from { opacity: 0; } to { opacity: 1; } }
+
+/* ----------------------------------------------------------------- trace */
+
+.trace path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.trace-shadow path { stroke: #40506f; }
+.trace-lane path { stroke: #e3ebf3; }
+.trace path.trace-current { stroke: #fff; }
+.trace path.trace-arrow { stroke: #8a99b5; stroke-width: 2.6; }
+.trace-end { fill: var(--sun); stroke: var(--sun-deep); stroke-width: 1.4; }
+.trace-start { fill: var(--good); stroke: #fff; stroke-width: 2.4; }
+.trace-ring { fill: none; stroke: var(--good); stroke-width: 3; transform-box: fill-box; transform-origin: center; animation: draw-ring 1.4s ease-out infinite; }
+.trace-demo { fill: var(--good); opacity: .4; }
+.trace svg.done { animation: draw-pop .5s; }
+.trace-stars path { fill: #fff; stroke: none; animation: draw-glow .6s ease-in-out infinite alternate; }
+
+@media (prefers-reduced-motion: reduce) { .trace-demo { display: none; } }

@@ -26,7 +26,10 @@ export function useDrag({ onDrop }: Handlers) {
   useEffect(() => () => cleanup.current?.(), []);
 
   const start = useCallback((event: ReactPointerEvent<HTMLElement>, id: string) => {
-    if (event.button !== 0 || cleanup.current) return;
+    if (event.button !== 0) return;
+    // A new first finger while something still hangs in the air: its end got lost.
+    if (cleanup.current && event.isPrimary) cleanup.current();
+    if (cleanup.current) return;
     const { pointerId, clientX, clientY } = event;
     const box = event.currentTarget.getBoundingClientRect();
     const grip = { x: clientX - box.left, y: clientY - box.top };

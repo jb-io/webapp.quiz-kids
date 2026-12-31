@@ -1,8 +1,8 @@
 # Baut die App und veröffentlicht sie als GitHub Page.
 #
-# Veröffentlicht wird nur, was vorher durchgelaufen ist: Typprüfung und
-# Testsuite laufen im selben Job vor dem Bau. Schlägt eines fehl, entsteht
-# gar kein Artefakt und die bisherige Seite bleibt unangetastet.
+# Veröffentlicht wird nur, was vorher durchgelaufen ist: Typprüfung, Testsuite
+# und Katalogprüfung laufen im selben Job vor dem Bau. Schlägt eines fehl,
+# entsteht gar kein Artefakt und die bisherige Seite bleibt unangetastet.
 name: Pages
 
 on:
@@ -40,6 +40,9 @@ jobs:
 
       - name: Tests
         run: npm test
+
+      - name: Fragenkatalog prüfen
+        run: npm run check:catalog
 
       # `npm run build` prüft die Typen erneut; hier genügt Vite allein.
       - name: Bauen

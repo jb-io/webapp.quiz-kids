@@ -25,13 +25,18 @@ Nicht-Ziel: Wettbewerb, Zeitdruck, Punktabzug, Konten, Server, Frageneditor.
 | A7 | **Bilder sind Emojis**, höchstens Unicode Emoji 12, jedes mit gesprochenem Namen | Offline, scharf in jeder Größe, keine Lizenzfragen | Aussehen hängt vom Gerät ab. Puzzle, Suchbilder, Punktebilder sind eigene SVG |
 | A8 | **Offline über eigenen Service Worker und Einzeldatei** `dist/quizkids-offline.html` | Wie `webapp.quiz` | Braucht HTTPS oder `localhost`; die Einzeldatei nicht |
 | A9 | **Prüfbare Lösung im DOM** (Abschnitt 4) | `check:ui` spielt den ganzen Katalog mit echten Touch-Ereignissen durch | Die Attribute sind Teil des Vertrags |
+| A10 | **Die Runde rückt beim Lösen vor, nicht bei „Weiter“** (`core/round.ts`); Überspringen tauscht die Aufgabe aus | Neu laden darf keinen Stern kosten und keinen doppelt geben; ein Kind darf nie feststecken | Gibt es keinen Ersatz, wird die Runde kürzer |
+| A11 | **Klicks bei mehreren Fingern** erzeugt `components/touch.ts` | Browser senden `click` nur für den ersten Finger, hier tippen aber mehrere Kinder zugleich | Ersatzklicks tragen `detail: 1` |
 
 ## 3. Aufbau
 
 ```
 src/core/          pure Logik: types.ts zuerst lesen
+                   draw.ts, path.ts: SVG-Bausteine und Linien; board.ts: Raster und Anordnung
 src/catalog/       katalog.json, 100 Fragen (A6)
 src/app/kinds/     eine Ansicht je Fragetyp, contract.ts, registry.tsx
+                   parts, PickOne, Counting, Board: Bausteine zum Antippen und Ziehen
+                   finger.ts, useDrag.ts: Bedienung mit einem Finger, auch wenn weitere aufliegen
 src/app/pages/     Start, Spielauswahl, Spiel, Belohnung, Album, Eltern
 src/app/components/ Stimme, Töne, Konfetti, Symbole
 src/app/state/     Einstellungen, Runde, Fortschritt

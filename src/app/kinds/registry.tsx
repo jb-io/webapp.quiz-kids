@@ -57,5 +57,5 @@ const VIEWS: Registry = {
 export default function QuestionView(props: KindProps) {
   // The registry guarantees that view and question belong together.
   const View = VIEWS[props.question.type] as ComponentType<KindProps>;
-  return <View key={props.question.id} {...props} />;
+  return <View key={`${props.question.id}-${props.seed}`} {...props} />;
 }

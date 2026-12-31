@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
 import type { CSSProperties } from 'react';
 
-const COLORS = ['#ffd23f', '#ff8a3d', '#22b5bd', '#ffffff', '#a07bf0'];
+const COLORS = ['#ffc933', '#d63f74', '#1f8a4c', '#ffffff', '#7a4fb5', '#ff8a3d'];
 
-/** Pure CSS animation; switched off by `prefers-reduced-motion` in styles.css. */
+/** Pure CSS animation; switched off by `prefers-reduced-motion` in base.css. */
 export default function Confetti({ count = 40 }: { count?: number }) {
   const pieces = useMemo(() => Array.from({ length: count }, (_, i): CSSProperties => ({
     left: `${Math.random() * 100}%`,

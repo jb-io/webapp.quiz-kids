@@ -1,0 +1,1233 @@
+{
+  "version": 1,
+  "title": "Quiz-Kids",
+  "questions": [
+    {
+      "id": "number-enten",
+      "type": "number",
+      "level": 1,
+      "prompt": "Wie viele Enten seht ihr?",
+      "mode": "count",
+      "count": 3,
+      "pic": { "emoji": "🦆", "name": "Ente" },
+      "options": [2, 3, 4],
+      "fact": "Drei Enten! Mit ihren breiten Füßen paddeln sie durchs Wasser."
+    },
+    {
+      "id": "number-marienkaefer",
+      "type": "number",
+      "level": 1,
+      "prompt": "Zählt die Marienkäfer! Wie viele sind es?",
+      "mode": "count",
+      "count": 5,
+      "pic": { "emoji": "🐞", "name": "Marienkäfer" },
+      "options": [3, 5, 6],
+      "fact": "Fünf Marienkäfer! Sie fressen am liebsten Blattläuse."
+    },
+    {
+      "id": "number-hoeren-zwei",
+      "type": "number",
+      "level": 1,
+      "prompt": "Könnt ihr die Zwei finden?",
+      "mode": "hear",
+      "count": 2,
+      "pic": { "emoji": "👂", "name": "Ohr" },
+      "options": [1, 2, 4],
+      "fact": "Zwei! So viele Räder hat ein Fahrrad."
+    },
+    {
+      "id": "number-hoeren-vier",
+      "type": "number",
+      "level": 1,
+      "prompt": "Wo ist die Vier?",
+      "mode": "hear",
+      "count": 4,
+      "pic": { "emoji": "👂", "name": "Ohr" },
+      "options": [2, 4, 5],
+      "fact": "Vier! So viele Beine hat ein Hund."
+    },
+    {
+      "id": "number-erdbeeren",
+      "type": "number",
+      "level": 2,
+      "prompt": "Wie viele Erdbeeren sind das?",
+      "mode": "count",
+      "count": 8,
+      "pic": { "emoji": "🍓", "name": "Erdbeere" },
+      "options": [6, 7, 8, 9],
+      "fact": "Acht Erdbeeren! Die Pünktchen außen sind winzige Nüsschen."
+    },
+    {
+      "id": "number-hoeren-sieben",
+      "type": "number",
+      "level": 2,
+      "prompt": "Tippt auf die Sieben!",
+      "mode": "hear",
+      "count": 7,
+      "pic": { "emoji": "👂", "name": "Ohr" },
+      "options": [1, 4, 7, 9],
+      "fact": "Sieben! So viele Tage hat eine Woche."
+    },
+    {
+      "id": "number-hoeren-neun",
+      "type": "number",
+      "level": 2,
+      "prompt": "Wo hat sich die Neun versteckt?",
+      "mode": "hear",
+      "count": 9,
+      "pic": { "emoji": "👂", "name": "Ohr" },
+      "options": [6, 8, 9, 10],
+      "fact": "Die Neun sieht aus wie eine Sechs, die auf dem Kopf steht."
+    },
+    {
+      "id": "add-aepfel",
+      "type": "add",
+      "level": 1,
+      "prompt": "Zwei Äpfel und noch einer. Wie viele sind es?",
+      "a": 2,
+      "b": 1,
+      "pic": { "emoji": "🍎", "name": "Apfel" },
+      "options": [2, 3, 4],
+      "fact": "Zwei und eins sind zusammen drei."
+    },
+    {
+      "id": "add-luftballons",
+      "type": "add",
+      "level": 1,
+      "prompt": "Zwei Luftballons und noch zwei. Wie viele sind es?",
+      "a": 2,
+      "b": 2,
+      "pic": { "emoji": "🎈", "name": "Luftballon" },
+      "options": [3, 4, 5],
+      "fact": "Zwei und zwei sind zusammen vier."
+    },
+    {
+      "id": "add-kekse",
+      "type": "add",
+      "level": 1,
+      "prompt": "Drei Kekse und zwei Kekse. Zählt sie zusammen!",
+      "a": 3,
+      "b": 2,
+      "pic": { "emoji": "🍪", "name": "Keks" },
+      "options": [4, 5, 6],
+      "fact": "Drei und zwei sind fünf. So viele Finger hat eine Hand."
+    },
+    {
+      "id": "add-autos",
+      "type": "add",
+      "level": 1,
+      "prompt": "Drei Autos und noch drei. Wie viele parken hier?",
+      "a": 3,
+      "b": 3,
+      "pic": { "emoji": "🚗", "name": "Auto" },
+      "options": [4, 5, 6],
+      "fact": "Drei und drei sind sechs. So viele Seiten hat ein Würfel."
+    },
+    {
+      "id": "add-fische",
+      "type": "add",
+      "level": 2,
+      "prompt": "Vier Fische treffen drei Fische. Wie viele sind es?",
+      "a": 4,
+      "b": 3,
+      "pic": { "emoji": "🐠", "name": "Fisch" },
+      "options": [5, 6, 7, 8],
+      "fact": "Vier und drei sind zusammen sieben."
+    },
+    {
+      "id": "add-tulpen",
+      "type": "add",
+      "level": 2,
+      "prompt": "Fünf Tulpen und noch drei. Wie viele sind es?",
+      "a": 5,
+      "b": 3,
+      "pic": { "emoji": "🌷", "name": "Tulpe" },
+      "options": [6, 7, 8, 9],
+      "fact": "Fünf und drei sind acht. So viele Beine hat eine Spinne."
+    },
+    {
+      "id": "add-bonbons",
+      "type": "add",
+      "level": 2,
+      "prompt": "Sechs Bonbons und vier Bonbons. Wie viele sind es?",
+      "a": 6,
+      "b": 4,
+      "pic": { "emoji": "🍬", "name": "Bonbon" },
+      "options": [7, 8, 9, 10],
+      "fact": "Sechs und vier sind zehn. So viele Finger haben zwei Hände."
+    },
+    {
+      "id": "letters-apfel-haus-sonne",
+      "type": "letters",
+      "level": 1,
+      "prompt": "Womit fängt es an? Zieht die Bilder zum Buchstaben!",
+      "pairs": [
+        { "letter": "A", "pic": { "emoji": "🍎", "name": "Apfel" } },
+        { "letter": "H", "pic": { "emoji": "🏠", "name": "Haus" } },
+        { "letter": "S", "pic": { "emoji": "☀️", "name": "Sonne" } }
+      ],
+      "fact": "A wie Apfel! Mit A fangen auch Affe und Ameise an."
+    },
+    {
+      "id": "letters-maus-banane-rakete",
+      "type": "letters",
+      "level": 1,
+      "prompt": "Hört genau hin: Womit fangen die Wörter an?",
+      "pairs": [
+        { "letter": "M", "pic": { "emoji": "🐭", "name": "Maus" } },
+        { "letter": "B", "pic": { "emoji": "🍌", "name": "Banane" } },
+        { "letter": "R", "pic": { "emoji": "🚀", "name": "Rakete" } }
+      ],
+      "fact": "M wie Maus! Mit M fängt auch Mama an."
+    },
+    {
+      "id": "letters-elefant-tiger-ohr",
+      "type": "letters",
+      "level": 1,
+      "prompt": "Welcher Buchstabe gehört zu welchem Bild?",
+      "pairs": [
+        { "letter": "E", "pic": { "emoji": "🐘", "name": "Elefant" } },
+        { "letter": "T", "pic": { "emoji": "🐯", "name": "Tiger" } },
+        { "letter": "O", "pic": { "emoji": "👂", "name": "Ohr" } }
+      ],
+      "fact": "O wie Ohr! Beim O wird der Mund ganz rund."
+    },
+    {
+      "id": "letters-fisch-katze-loewe",
+      "type": "letters",
+      "level": 1,
+      "prompt": "Bringt jedes Tier zu seinem Buchstaben!",
+      "pairs": [
+        { "letter": "F", "pic": { "emoji": "🐟", "name": "Fisch" } },
+        { "letter": "K", "pic": { "emoji": "🐱", "name": "Katze" } },
+        { "letter": "L", "pic": { "emoji": "🦁", "name": "Löwe" } }
+      ],
+      "fact": "L wie Löwe! Löwen können sehr laut brüllen."
+    },
+    {
+      "id": "letters-affe-giraffe-pinguin-wal",
+      "type": "letters",
+      "level": 2,
+      "prompt": "Welches Bild gehört zu welchem Buchstaben?",
+      "pairs": [
+        { "letter": "A", "pic": { "emoji": "🐒", "name": "Affe" } },
+        { "letter": "G", "pic": { "emoji": "🦒", "name": "Giraffe" } },
+        { "letter": "P", "pic": { "emoji": "🐧", "name": "Pinguin" } },
+        { "letter": "W", "pic": { "emoji": "🐳", "name": "Wal" } }
+      ],
+      "fact": "P wie Pinguin! Pinguine sind Vögel, die nicht fliegen können."
+    },
+    {
+      "id": "letters-igel-nase-delfin-regenbogen",
+      "type": "letters",
+      "level": 2,
+      "prompt": "Sprecht die Wörter laut! Womit fangen sie an?",
+      "pairs": [
+        { "letter": "I", "pic": { "emoji": "🦔", "name": "Igel" } },
+        { "letter": "N", "pic": { "emoji": "👃", "name": "Nase" } },
+        { "letter": "D", "pic": { "emoji": "🐬", "name": "Delfin" } },
+        { "letter": "R", "pic": { "emoji": "🌈", "name": "Regenbogen" } }
+      ],
+      "fact": "R wie Regenbogen! Er kommt, wenn die Sonne in den Regen scheint."
+    },
+    {
+      "id": "letters-zebra-krone-mond-uhr",
+      "type": "letters",
+      "level": 2,
+      "prompt": "Vier Bilder, vier Buchstaben. Was gehört zusammen?",
+      "pairs": [
+        { "letter": "Z", "pic": { "emoji": "🦓", "name": "Zebra" } },
+        { "letter": "K", "pic": { "emoji": "👑", "name": "Krone" } },
+        { "letter": "M", "pic": { "emoji": "🌙", "name": "Mond" } },
+        { "letter": "U", "pic": { "emoji": "🕒", "name": "Uhr" } }
+      ],
+      "fact": "Z wie Zebra! Jedes Zebra hat sein eigenes Streifenmuster."
+    },
+    {
+      "id": "clock-aufstehen",
+      "type": "clock",
+      "level": 1,
+      "prompt": "Um sieben Uhr stehen alle auf. Stellt die Uhr!",
+      "hour": 7,
+      "minute": 0,
+      "pic": { "emoji": "🛏️", "name": "Bett" },
+      "fact": "Sieben Uhr: Der kleine Zeiger zeigt auf die Sieben."
+    },
+    {
+      "id": "clock-mittagessen",
+      "type": "clock",
+      "level": 1,
+      "prompt": "Um zwölf Uhr gibt es Mittagessen. Stellt die Uhr!",
+      "hour": 12,
+      "minute": 0,
+      "pic": { "emoji": "🍝", "name": "Nudeln" },
+      "fact": "Um zwölf Uhr zeigen beide Zeiger ganz nach oben."
+    },
+    {
+      "id": "clock-ballspielen",
+      "type": "clock",
+      "level": 1,
+      "prompt": "Um drei Uhr spielen wir Ball. Stellt die Uhr!",
+      "hour": 3,
+      "minute": 0,
+      "pic": { "emoji": "⚽", "name": "Ball" },
+      "fact": "Ist die Stunde voll, steht der große Zeiger ganz oben."
+    },
+    {
+      "id": "clock-kindergarten",
+      "type": "clock",
+      "level": 2,
+      "prompt": "Um halb neun beginnt der Kindergarten. Stellt die Uhr!",
+      "hour": 8,
+      "minute": 30,
+      "pic": { "emoji": "🎒", "name": "Rucksack" },
+      "fact": "Halb neun: Der kleine Zeiger steht zwischen acht und neun."
+    },
+    {
+      "id": "clock-eis",
+      "type": "clock",
+      "level": 2,
+      "prompt": "Um halb drei gibt es ein Eis. Stellt die Uhr!",
+      "hour": 2,
+      "minute": 30,
+      "pic": { "emoji": "🍦", "name": "Eis" },
+      "fact": "Halb drei: Der kleine Zeiger steht zwischen zwei und drei."
+    },
+    {
+      "id": "clock-zaehneputzen",
+      "type": "clock",
+      "level": 2,
+      "prompt": "Zähneputzen um halb acht! Stellt die Uhr!",
+      "hour": 7,
+      "minute": 30,
+      "pic": { "emoji": "🦷", "name": "Zahn" },
+      "fact": "Bei halb zeigt der große Zeiger ganz nach unten."
+    },
+    {
+      "id": "jigsaw-rakete",
+      "type": "jigsaw",
+      "level": 1,
+      "prompt": "Das Bild ist kaputt! Setzt es wieder zusammen!",
+      "picture": "rocket",
+      "cols": 2,
+      "rows": 2,
+      "fact": "Im Weltraum schweben die Menschen durch ihr Raumschiff."
+    },
+    {
+      "id": "jigsaw-bauernhof",
+      "type": "jigsaw",
+      "level": 1,
+      "prompt": "Setzt das Bild vom Bauernhof zusammen!",
+      "picture": "farm",
+      "cols": 3,
+      "rows": 2,
+      "fact": "Kühe, Hühner und Schweine leben auf dem Bauernhof."
+    },
+    {
+      "id": "jigsaw-eisenbahn",
+      "type": "jigsaw",
+      "level": 1,
+      "prompt": "Der Zug ist durcheinander! Puzzelt ihn zusammen!",
+      "picture": "train",
+      "cols": 3,
+      "rows": 2,
+      "fact": "Züge fahren auf Schienen."
+    },
+    {
+      "id": "jigsaw-dino",
+      "type": "jigsaw",
+      "level": 2,
+      "prompt": "Welches Tier versteckt sich hier? Puzzelt los!",
+      "picture": "dino",
+      "cols": 3,
+      "rows": 3,
+      "fact": "Ein Dino! Dinosaurier lebten vor sehr, sehr langer Zeit."
+    },
+    {
+      "id": "jigsaw-burg",
+      "type": "jigsaw",
+      "level": 2,
+      "prompt": "Baut die Burg wieder auf!",
+      "picture": "castle",
+      "cols": 3,
+      "rows": 3,
+      "fact": "In Burgen wohnten früher Ritter."
+    },
+    {
+      "id": "slide-unterwasser",
+      "type": "slide",
+      "level": 1,
+      "prompt": "Schiebt die Teile, bis das Bild stimmt!",
+      "picture": "underwater",
+      "cols": 2,
+      "rows": 2,
+      "moves": 2,
+      "fact": "Fische atmen unter Wasser mit ihren Kiemen."
+    },
+    {
+      "id": "slide-dino",
+      "type": "slide",
+      "level": 1,
+      "prompt": "Schiebt den Dino wieder zusammen!",
+      "picture": "dino",
+      "cols": 2,
+      "rows": 2,
+      "moves": 4,
+      "fact": "Alle Dinosaurier sind aus Eiern geschlüpft."
+    },
+    {
+      "id": "slide-bauernhof",
+      "type": "slide",
+      "level": 2,
+      "prompt": "Auf dem Bauernhof ist etwas verrutscht. Schiebt es hin!",
+      "picture": "farm",
+      "cols": 3,
+      "rows": 2,
+      "moves": 4,
+      "fact": "Super geschoben! Jetzt ist auf dem Bauernhof alles am Platz."
+    },
+    {
+      "id": "slide-rakete",
+      "type": "slide",
+      "level": 2,
+      "prompt": "Macht die Rakete startklar! Schiebt die Teile hin!",
+      "picture": "rocket",
+      "cols": 3,
+      "rows": 3,
+      "moves": 5,
+      "fact": "Drei, zwei, eins, los! Raketen fliegen bis ins Weltall."
+    },
+    {
+      "id": "differences-garten",
+      "type": "differences",
+      "level": 1,
+      "prompt": "Zwei Gärten! Findet ihr drei Unterschiede?",
+      "scene": "garden",
+      "count": 3,
+      "fact": "Pflanzen brauchen Licht und Wasser zum Wachsen."
+    },
+    {
+      "id": "differences-strand",
+      "type": "differences",
+      "level": 1,
+      "prompt": "Am Strand ist etwas anders. Findet drei Sachen!",
+      "scene": "beach",
+      "count": 3,
+      "fact": "Das Wasser im Meer schmeckt salzig."
+    },
+    {
+      "id": "differences-zimmer",
+      "type": "differences",
+      "level": 1,
+      "prompt": "Was ist im Zimmer anders? Sucht drei Sachen!",
+      "scene": "room",
+      "count": 3,
+      "fact": "Adleraugen! Ihr habt alles entdeckt."
+    },
+    {
+      "id": "differences-wald",
+      "type": "differences",
+      "level": 2,
+      "prompt": "Im Wald sind vier Dinge anders. Wo sind sie?",
+      "scene": "forest",
+      "count": 4,
+      "fact": "Bäume können viel älter werden als Menschen."
+    },
+    {
+      "id": "differences-winter",
+      "type": "differences",
+      "level": 2,
+      "prompt": "Schaut in den Schnee: Findet ihr vier Unterschiede?",
+      "scene": "winter",
+      "count": 4,
+      "fact": "Schneeflocken haben fast immer sechs Zacken."
+    },
+    {
+      "id": "differences-strasse",
+      "type": "differences",
+      "level": 2,
+      "prompt": "Auf der Straße sind fünf Dinge anders. Sucht sie!",
+      "scene": "street",
+      "count": 5,
+      "fact": "Bei Rot bleiben alle stehen, bei Grün dürfen sie gehen."
+    },
+    {
+      "id": "maze-maus-kaese",
+      "type": "maze",
+      "level": 1,
+      "prompt": "Bringt die Maus zum Käse!",
+      "hero": { "emoji": "🐭", "name": "Maus" },
+      "goal": { "emoji": "🧀", "name": "Käse" },
+      "cols": 4,
+      "rows": 3,
+      "seed": 7,
+      "fact": "Mäuse knabbern am allerliebsten Körner."
+    },
+    {
+      "id": "maze-biene-sonnenblume",
+      "type": "maze",
+      "level": 1,
+      "prompt": "Welchen Weg fliegt die Biene zur Sonnenblume?",
+      "hero": { "emoji": "🐝", "name": "Biene" },
+      "goal": { "emoji": "🌻", "name": "Sonnenblume" },
+      "cols": 4,
+      "rows": 3,
+      "seed": 69,
+      "fact": "Aus dem süßen Saft der Blüten machen Bienen Honig."
+    },
+    {
+      "id": "maze-hund-knochen",
+      "type": "maze",
+      "level": 1,
+      "prompt": "Zeigt dem Hund den Weg zum Knochen!",
+      "hero": { "emoji": "🐶", "name": "Hund" },
+      "goal": { "emoji": "🦴", "name": "Knochen" },
+      "cols": 5,
+      "rows": 3,
+      "seed": 93,
+      "fact": "Hunde können viel besser riechen als wir."
+    },
+    {
+      "id": "maze-affe-banane",
+      "type": "maze",
+      "level": 2,
+      "prompt": "Der Affe hat Hunger. Führt ihn zur Banane!",
+      "hero": { "emoji": "🐒", "name": "Affe" },
+      "goal": { "emoji": "🍌", "name": "Banane" },
+      "cols": 6,
+      "rows": 4,
+      "seed": 155,
+      "fact": "Viele Affen halten sich mit Händen und Füßen fest."
+    },
+    {
+      "id": "maze-rakete-mond",
+      "type": "maze",
+      "level": 2,
+      "prompt": "Fliegt mit der Rakete zum Mond!",
+      "hero": { "emoji": "🚀", "name": "Rakete" },
+      "goal": { "emoji": "🌙", "name": "Mond" },
+      "cols": 7,
+      "rows": 4,
+      "seed": 59,
+      "fact": "Auf dem Mond sind schon Menschen herumgehüpft."
+    },
+    {
+      "id": "maze-pinguin-fisch",
+      "type": "maze",
+      "level": 2,
+      "prompt": "Der Pinguin sucht seinen Fisch. Helft ihm!",
+      "hero": { "emoji": "🐧", "name": "Pinguin" },
+      "goal": { "emoji": "🐟", "name": "Fisch" },
+      "cols": 8,
+      "rows": 5,
+      "seed": 91,
+      "fact": "Pinguine können richtig gut schwimmen und tauchen."
+    },
+    {
+      "id": "tangle-tulpe",
+      "type": "tangle",
+      "level": 1,
+      "prompt": "Folgt den Linien! Wer kommt zur Tulpe?",
+      "heroes": [
+        { "emoji": "🐝", "name": "Biene" },
+        { "emoji": "🦋", "name": "Schmetterling" },
+        { "emoji": "🐞", "name": "Marienkäfer" }
+      ],
+      "goal": { "emoji": "🌷", "name": "Tulpe" },
+      "answer": 1,
+      "seed": 13,
+      "fact": "Schmetterlinge schmecken mit den Füßen."
+    },
+    {
+      "id": "tangle-insel",
+      "type": "tangle",
+      "level": 1,
+      "prompt": "Welches Boot fährt zur Insel?",
+      "heroes": [
+        { "emoji": "⛵", "name": "Segelboot" },
+        { "emoji": "🚤", "name": "Motorboot" },
+        { "emoji": "🛶", "name": "Paddelboot" }
+      ],
+      "goal": { "emoji": "🏝️", "name": "Insel" },
+      "answer": 2,
+      "seed": 24,
+      "fact": "Rund um eine Insel ist überall Wasser."
+    },
+    {
+      "id": "tangle-zuhause",
+      "type": "tangle",
+      "level": 2,
+      "prompt": "Wer fährt nach Hause? Folgt den Linien!",
+      "heroes": [
+        { "emoji": "🚗", "name": "Auto" },
+        { "emoji": "🚌", "name": "Bus" },
+        { "emoji": "🚲", "name": "Fahrrad" },
+        { "emoji": "🚜", "name": "Traktor" }
+      ],
+      "goal": { "emoji": "🏠", "name": "Haus" },
+      "answer": 0,
+      "seed": 31,
+      "fact": "Das Auto ist da. Willkommen zu Hause!"
+    },
+    {
+      "id": "tangle-moehre",
+      "type": "tangle",
+      "level": 2,
+      "prompt": "Alle mögen Möhren. Wer bekommt heute eine?",
+      "heroes": [
+        { "emoji": "🐴", "name": "Pferd" },
+        { "emoji": "🐰", "name": "Hase" },
+        { "emoji": "🐹", "name": "Hamster" },
+        { "emoji": "🐷", "name": "Schwein" }
+      ],
+      "goal": { "emoji": "🥕", "name": "Möhre" },
+      "answer": 3,
+      "seed": 46,
+      "fact": "Schweine fressen fast alles, auch Möhren."
+    },
+    {
+      "id": "memory-bauernhof",
+      "type": "memory",
+      "level": 1,
+      "prompt": "Findet immer zwei gleiche Tiere!",
+      "pics": [
+        { "emoji": "🐄", "name": "Kuh" },
+        { "emoji": "🐖", "name": "Schwein" },
+        { "emoji": "🐓", "name": "Hahn" }
+      ],
+      "fact": "Kuh, Schwein und Hahn sind wieder zu zweit."
+    },
+    {
+      "id": "memory-obst",
+      "type": "memory",
+      "level": 1,
+      "prompt": "Dreht die Karten um! Wo ist das gleiche Obst?",
+      "pics": [
+        { "emoji": "🍎", "name": "Apfel" },
+        { "emoji": "🍌", "name": "Banane" },
+        { "emoji": "🍓", "name": "Erdbeere" },
+        { "emoji": "🍇", "name": "Weintrauben" }
+      ],
+      "fact": "Aus Weintrauben werden Rosinen, wenn man sie trocknet."
+    },
+    {
+      "id": "memory-fahrzeuge",
+      "type": "memory",
+      "level": 2,
+      "prompt": "Welche Fahrzeuge gibt es zweimal?",
+      "pics": [
+        { "emoji": "🚗", "name": "Auto" },
+        { "emoji": "🚲", "name": "Fahrrad" },
+        { "emoji": "🚁", "name": "Hubschrauber" },
+        { "emoji": "🚜", "name": "Traktor" },
+        { "emoji": "⛵", "name": "Segelboot" }
+      ],
+      "fact": "Ein Hubschrauber kann in der Luft stehen bleiben."
+    },
+    {
+      "id": "memory-spielzeug",
+      "type": "memory",
+      "level": 2,
+      "prompt": "Das Spielzeug ist versteckt. Findet alle Paare!",
+      "pics": [
+        { "emoji": "🧸", "name": "Teddy" },
+        { "emoji": "⚽", "name": "Ball" },
+        { "emoji": "🎈", "name": "Luftballon" },
+        { "emoji": "🪁", "name": "Drachen" },
+        { "emoji": "🥁", "name": "Trommel" },
+        { "emoji": "🎲", "name": "Würfel" }
+      ],
+      "fact": "Damit ein Drachen fliegt, braucht er Wind."
+    },
+    {
+      "id": "shadow-tiere",
+      "type": "shadow",
+      "level": 1,
+      "prompt": "Welcher Schatten gehört zu welchem Tier?",
+      "pics": [
+        { "emoji": "🐘", "name": "Elefant" },
+        { "emoji": "🐍", "name": "Schlange" },
+        { "emoji": "🦋", "name": "Schmetterling" }
+      ],
+      "fact": "Mit dem Rüssel kann ein Elefant riechen, trinken und greifen."
+    },
+    {
+      "id": "shadow-sachen",
+      "type": "shadow",
+      "level": 1,
+      "prompt": "Findet für jedes Ding den Schatten!",
+      "pics": [
+        { "emoji": "✂️", "name": "Schere" },
+        { "emoji": "🔑", "name": "Schlüssel" },
+        { "emoji": "☂️", "name": "Regenschirm" }
+      ],
+      "fact": "Schatten entstehen, wenn etwas vor dem Licht steht."
+    },
+    {
+      "id": "shadow-fahrzeuge",
+      "type": "shadow",
+      "level": 2,
+      "prompt": "Zieht jedes Fahrzeug auf seinen Schatten!",
+      "pics": [
+        { "emoji": "✈️", "name": "Flugzeug" },
+        { "emoji": "🚲", "name": "Fahrrad" },
+        { "emoji": "⛵", "name": "Segelboot" },
+        { "emoji": "🚁", "name": "Hubschrauber" }
+      ],
+      "fact": "Ein Segelboot fährt mit der Kraft vom Wind."
+    },
+    {
+      "id": "shadow-meer",
+      "type": "shadow",
+      "level": 2,
+      "prompt": "Wer schwimmt da im Dunkeln? Findet die Schatten!",
+      "pics": [
+        { "emoji": "🐙", "name": "Tintenfisch" },
+        { "emoji": "🦀", "name": "Krebs" },
+        { "emoji": "🐬", "name": "Delfin" },
+        { "emoji": "🐢", "name": "Schildkröte" }
+      ],
+      "fact": "Ein Tintenfisch hat keinen einzigen Knochen."
+    },
+    {
+      "id": "sort-strasse-himmel",
+      "type": "sort",
+      "level": 1,
+      "prompt": "Was fährt auf der Straße, was fliegt am Himmel?",
+      "groups": [
+        {
+          "pic": { "emoji": "🛣️", "name": "Straße" },
+          "items": [
+            { "emoji": "🚗", "name": "Auto" },
+            { "emoji": "🚌", "name": "Bus" },
+            { "emoji": "🚚", "name": "Lastwagen" }
+          ]
+        },
+        {
+          "pic": { "emoji": "🌤️", "name": "Himmel" },
+          "items": [
+            { "emoji": "✈️", "name": "Flugzeug" },
+            { "emoji": "🚁", "name": "Hubschrauber" },
+            { "emoji": "🚀", "name": "Rakete" }
+          ]
+        }
+      ],
+      "fact": "Flugzeuge fliegen oft höher als die Wolken."
+    },
+    {
+      "id": "sort-essen-anziehen",
+      "type": "sort",
+      "level": 1,
+      "prompt": "Was könnt ihr essen, was könnt ihr anziehen?",
+      "groups": [
+        {
+          "pic": { "emoji": "🍽️", "name": "Essen" },
+          "items": [
+            { "emoji": "🍞", "name": "Brot" },
+            { "emoji": "🍌", "name": "Banane" },
+            { "emoji": "🧀", "name": "Käse" }
+          ]
+        },
+        {
+          "pic": { "emoji": "👕", "name": "Anziehsachen" },
+          "items": [
+            { "emoji": "👖", "name": "Hose" },
+            { "emoji": "🧦", "name": "Socken" },
+            { "emoji": "🧤", "name": "Handschuhe" }
+          ]
+        }
+      ],
+      "fact": "Eine Banane hat auch etwas an: ihre Schale."
+    },
+    {
+      "id": "sort-wald-meer",
+      "type": "sort",
+      "level": 2,
+      "prompt": "Wer wohnt im Wald und wer wohnt im Meer?",
+      "groups": [
+        {
+          "pic": { "emoji": "🌲", "name": "Wald" },
+          "items": [
+            { "emoji": "🦊", "name": "Fuchs" },
+            { "emoji": "🐿️", "name": "Eichhörnchen" },
+            { "emoji": "🦉", "name": "Eule" }
+          ]
+        },
+        {
+          "pic": { "emoji": "🌊", "name": "Meer" },
+          "items": [
+            { "emoji": "🐙", "name": "Tintenfisch" },
+            { "emoji": "🐳", "name": "Wal" },
+            { "emoji": "🦈", "name": "Hai" }
+          ]
+        }
+      ],
+      "fact": "Der Blauwal im Meer ist das größte Tier der Welt."
+    },
+    {
+      "id": "sort-farben",
+      "type": "sort",
+      "level": 2,
+      "prompt": "Sortiert nach Farben: Rot, Grün und Gelb!",
+      "groups": [
+        {
+          "pic": { "emoji": "🔴", "name": "Rot" },
+          "items": [{ "emoji": "🍓", "name": "Erdbeere" }, { "emoji": "🍅", "name": "Tomate" }]
+        },
+        {
+          "pic": { "emoji": "🟢", "name": "Grün" },
+          "items": [{ "emoji": "🐸", "name": "Frosch" }, { "emoji": "🥦", "name": "Brokkoli" }]
+        },
+        {
+          "pic": { "emoji": "🟡", "name": "Gelb" },
+          "items": [{ "emoji": "🍌", "name": "Banane" }, { "emoji": "🍋", "name": "Zitrone" }]
+        }
+      ],
+      "fact": "Tomaten sind erst grün und werden dann rot."
+    },
+    {
+      "id": "order-baeren",
+      "type": "order",
+      "level": 1,
+      "prompt": "Stellt die Bären auf: erst klein, dann groß!",
+      "mode": "size",
+      "items": [{ "emoji": "🐻", "name": "Bär" }, { "emoji": "🐻", "name": "Bär" }, { "emoji": "🐻", "name": "Bär" }],
+      "fact": "Kleine Bären trinken Milch bei ihrer Mama."
+    },
+    {
+      "id": "order-kueken",
+      "type": "order",
+      "level": 1,
+      "prompt": "Was kommt zuerst? Bringt die Bilder in die Reihe!",
+      "mode": "story",
+      "items": [
+        { "emoji": "🥚", "name": "Ei" },
+        { "emoji": "🐣", "name": "schlüpfendes Küken" },
+        { "emoji": "🐥", "name": "Küken" }
+      ],
+      "fact": "Ein Küken klopft sich mit dem Schnabel aus dem Ei."
+    },
+    {
+      "id": "order-fische",
+      "type": "order",
+      "level": 2,
+      "prompt": "Fünf Fische! Ordnet sie von klein nach groß!",
+      "mode": "size",
+      "items": [
+        { "emoji": "🐠", "name": "Fisch" },
+        { "emoji": "🐠", "name": "Fisch" },
+        { "emoji": "🐠", "name": "Fisch" },
+        { "emoji": "🐠", "name": "Fisch" },
+        { "emoji": "🐠", "name": "Fisch" }
+      ],
+      "fact": "Manche Fische hören ihr ganzes Leben nicht auf zu wachsen."
+    },
+    {
+      "id": "order-aelter-werden",
+      "type": "order",
+      "level": 2,
+      "prompt": "Wer ist am jüngsten? Fangt mit dem Baby an!",
+      "mode": "story",
+      "items": [
+        { "emoji": "👶", "name": "Baby" },
+        { "emoji": "👦", "name": "Junge" },
+        { "emoji": "👨", "name": "Mann" },
+        { "emoji": "👴", "name": "Opa" }
+      ],
+      "fact": "Auch jeder Opa war einmal ein Baby."
+    },
+    {
+      "id": "pattern-apfel-banane",
+      "type": "pattern",
+      "level": 1,
+      "prompt": "Was kommt als Nächstes in der Reihe?",
+      "row": [
+        { "emoji": "🍎", "name": "Apfel" },
+        { "emoji": "🍌", "name": "Banane" },
+        { "emoji": "🍎", "name": "Apfel" },
+        { "emoji": "🍌", "name": "Banane" }
+      ],
+      "answer": { "emoji": "🍎", "name": "Apfel" },
+      "wrong": [{ "emoji": "🍌", "name": "Banane" }, { "emoji": "🍐", "name": "Birne" }],
+      "fact": "Apfel, Banane, Apfel, Banane, immer abwechselnd."
+    },
+    {
+      "id": "pattern-sonne-mond",
+      "type": "pattern",
+      "level": 1,
+      "prompt": "Schaut auf Sonne und Mond! Was kommt jetzt?",
+      "row": [
+        { "emoji": "☀️", "name": "Sonne" },
+        { "emoji": "🌙", "name": "Mond" },
+        { "emoji": "☀️", "name": "Sonne" },
+        { "emoji": "🌙", "name": "Mond" },
+        { "emoji": "☀️", "name": "Sonne" }
+      ],
+      "answer": { "emoji": "🌙", "name": "Mond" },
+      "wrong": [{ "emoji": "☀️", "name": "Sonne" }, { "emoji": "⭐", "name": "Stern" }],
+      "fact": "Nach jedem Tag kommt eine Nacht."
+    },
+    {
+      "id": "pattern-kreise",
+      "type": "pattern",
+      "level": 2,
+      "prompt": "Bunte Punkte in einer Reihe. Wie geht es weiter?",
+      "row": [
+        { "emoji": "🔴", "name": "Rot" },
+        { "emoji": "🔴", "name": "Rot" },
+        { "emoji": "🔵", "name": "Blau" },
+        { "emoji": "🔴", "name": "Rot" },
+        { "emoji": "🔴", "name": "Rot" },
+        { "emoji": "🔵", "name": "Blau" },
+        { "emoji": "🔴", "name": "Rot" }
+      ],
+      "answer": { "emoji": "🔴", "name": "Rot" },
+      "wrong": [{ "emoji": "🔵", "name": "Blau" }, { "emoji": "🟡", "name": "Gelb" }],
+      "fact": "Zweimal Rot, einmal Blau, und wieder von vorn."
+    },
+    {
+      "id": "pattern-fahrzeuge",
+      "type": "pattern",
+      "level": 2,
+      "prompt": "Welches Fahrzeug kommt jetzt?",
+      "row": [
+        { "emoji": "🚗", "name": "Auto" },
+        { "emoji": "🚲", "name": "Fahrrad" },
+        { "emoji": "🚌", "name": "Bus" },
+        { "emoji": "🚗", "name": "Auto" },
+        { "emoji": "🚲", "name": "Fahrrad" },
+        { "emoji": "🚌", "name": "Bus" },
+        { "emoji": "🚗", "name": "Auto" }
+      ],
+      "answer": { "emoji": "🚲", "name": "Fahrrad" },
+      "wrong": [{ "emoji": "🚗", "name": "Auto" }, { "emoji": "🚌", "name": "Bus" }],
+      "fact": "Auto, Fahrrad, Bus, und dann geht es von vorn los."
+    },
+    {
+      "id": "oddone-nicht-essbar",
+      "type": "oddone",
+      "level": 1,
+      "prompt": "Was kann man nicht essen?",
+      "same": [
+        { "emoji": "🍐", "name": "Birne" },
+        { "emoji": "🍞", "name": "Brot" },
+        { "emoji": "🧀", "name": "Käse" }
+      ],
+      "odd": { "emoji": "👟", "name": "Schuh" },
+      "fact": "Einen Schuh isst niemand. Der gehört an den Fuß."
+    },
+    {
+      "id": "oddone-keine-raeder",
+      "type": "oddone",
+      "level": 1,
+      "prompt": "Was hat keine Räder?",
+      "same": [
+        { "emoji": "🚗", "name": "Auto" },
+        { "emoji": "🚲", "name": "Fahrrad" },
+        { "emoji": "🚌", "name": "Bus" }
+      ],
+      "odd": { "emoji": "⛵", "name": "Segelboot" },
+      "fact": "Ein Segelboot braucht keine Räder. Es schwimmt."
+    },
+    {
+      "id": "oddone-fliegt-nicht",
+      "type": "oddone",
+      "level": 2,
+      "prompt": "Wer kann nicht fliegen?",
+      "same": [
+        { "emoji": "🐦", "name": "Vogel" },
+        { "emoji": "🦋", "name": "Schmetterling" },
+        { "emoji": "🐝", "name": "Biene" }
+      ],
+      "odd": { "emoji": "🐢", "name": "Schildkröte" },
+      "fact": "Die Schildkröte trägt dafür ihren Panzer immer mit sich."
+    },
+    {
+      "id": "oddone-nicht-im-meer",
+      "type": "oddone",
+      "level": 2,
+      "prompt": "Wer lebt nicht im Meer?",
+      "same": [
+        { "emoji": "🐙", "name": "Tintenfisch" },
+        { "emoji": "🦈", "name": "Hai" },
+        { "emoji": "🐳", "name": "Wal" }
+      ],
+      "odd": { "emoji": "🐫", "name": "Kamel" },
+      "fact": "Kamele leben in der Wüste. Dort gibt es nur wenig Wasser."
+    },
+    {
+      "id": "findall-rot",
+      "type": "findall",
+      "level": 1,
+      "prompt": "Tippt auf alles, was rot ist!",
+      "right": [
+        { "emoji": "🍎", "name": "Apfel" },
+        { "emoji": "🚒", "name": "Feuerwehrauto" },
+        { "emoji": "❤️", "name": "Herz" }
+      ],
+      "wrong": [
+        { "emoji": "🐸", "name": "Frosch" },
+        { "emoji": "🌽", "name": "Mais" },
+        { "emoji": "🌳", "name": "Baum" }
+      ],
+      "fact": "Ein rotes Feuerwehrauto sieht man schon von Weitem."
+    },
+    {
+      "id": "findall-tiere",
+      "type": "findall",
+      "level": 1,
+      "prompt": "Findet alle Tiere!",
+      "right": [
+        { "emoji": "🦁", "name": "Löwe" },
+        { "emoji": "🐢", "name": "Schildkröte" },
+        { "emoji": "🦆", "name": "Ente" },
+        { "emoji": "🐘", "name": "Elefant" }
+      ],
+      "wrong": [
+        { "emoji": "🏠", "name": "Haus" },
+        { "emoji": "⚽", "name": "Ball" },
+        { "emoji": "✂️", "name": "Schere" },
+        { "emoji": "🚗", "name": "Auto" }
+      ],
+      "fact": "Löwe, Schildkröte, Ente und Elefant sind Tiere."
+    },
+    {
+      "id": "findall-kalt",
+      "type": "findall",
+      "level": 2,
+      "prompt": "Findet alles, was richtig kalt ist!",
+      "right": [
+        { "emoji": "🍦", "name": "Eis" },
+        { "emoji": "⛄", "name": "Schneemann" },
+        { "emoji": "🧊", "name": "Eiswürfel" },
+        { "emoji": "❄️", "name": "Schneeflocke" }
+      ],
+      "wrong": [
+        { "emoji": "🔥", "name": "Feuer" },
+        { "emoji": "🍲", "name": "heiße Suppe" },
+        { "emoji": "☀️", "name": "Sonne" },
+        { "emoji": "🕯️", "name": "Kerze" }
+      ],
+      "fact": "Wenn Wasser friert, wird es zu Eis."
+    },
+    {
+      "id": "findall-baumobst",
+      "type": "findall",
+      "level": 2,
+      "prompt": "Was wächst auf einem Baum? Findet alles!",
+      "right": [
+        { "emoji": "🍎", "name": "Apfel" },
+        { "emoji": "🍐", "name": "Birne" },
+        { "emoji": "🍒", "name": "Kirschen" },
+        { "emoji": "🍋", "name": "Zitrone" }
+      ],
+      "wrong": [
+        { "emoji": "🥕", "name": "Möhre" },
+        { "emoji": "🥔", "name": "Kartoffel" },
+        { "emoji": "🍓", "name": "Erdbeere" },
+        { "emoji": "🧀", "name": "Käse" }
+      ],
+      "fact": "Möhren und Kartoffeln wachsen unter der Erde."
+    },
+    {
+      "id": "compare-birnen",
+      "type": "compare",
+      "level": 1,
+      "prompt": "Wo sind mehr Birnen?",
+      "pic": { "emoji": "🍐", "name": "Birne" },
+      "left": 6,
+      "right": 2,
+      "ask": "more",
+      "fact": "Sechs Birnen sind mehr als zwei Birnen."
+    },
+    {
+      "id": "compare-schnecken",
+      "type": "compare",
+      "level": 1,
+      "prompt": "Wo sind weniger Schnecken?",
+      "pic": { "emoji": "🐌", "name": "Schnecke" },
+      "left": 5,
+      "right": 2,
+      "ask": "less",
+      "fact": "Zwei Schnecken sind weniger als fünf Schnecken."
+    },
+    {
+      "id": "compare-sterne",
+      "type": "compare",
+      "level": 2,
+      "prompt": "Auf welcher Seite leuchten mehr Sterne?",
+      "pic": { "emoji": "⭐", "name": "Stern" },
+      "left": 5,
+      "right": 7,
+      "ask": "more",
+      "fact": "Sieben sind mehr als fünf. Auch die Sonne ist ein Stern."
+    },
+    {
+      "id": "compare-pilze",
+      "type": "compare",
+      "level": 2,
+      "prompt": "Auf welcher Seite stehen weniger Pilze?",
+      "pic": { "emoji": "🍄", "name": "Pilz" },
+      "left": 6,
+      "right": 8,
+      "ask": "less",
+      "fact": "Sechs Pilze sind weniger als acht Pilze."
+    },
+    {
+      "id": "rhyme-haus-maus",
+      "type": "rhyme",
+      "level": 1,
+      "prompt": "Was reimt sich auf Haus?",
+      "word": { "emoji": "🏠", "name": "Haus" },
+      "answer": { "emoji": "🐭", "name": "Maus" },
+      "wrong": [{ "emoji": "🍎", "name": "Apfel" }, { "emoji": "🐟", "name": "Fisch" }],
+      "fact": "Haus und Maus, das reimt sich!"
+    },
+    {
+      "id": "rhyme-hose-rose",
+      "type": "rhyme",
+      "level": 1,
+      "prompt": "Was reimt sich auf Hose?",
+      "word": { "emoji": "👖", "name": "Hose" },
+      "answer": { "emoji": "🌹", "name": "Rose" },
+      "wrong": [{ "emoji": "🍌", "name": "Banane" }, { "emoji": "🐦", "name": "Vogel" }],
+      "fact": "Hose und Rose, das klingt fast gleich!"
+    },
+    {
+      "id": "rhyme-kuh-schuh",
+      "type": "rhyme",
+      "level": 2,
+      "prompt": "Was reimt sich auf Kuh?",
+      "word": { "emoji": "🐄", "name": "Kuh" },
+      "answer": { "emoji": "👟", "name": "Schuh" },
+      "wrong": [
+        { "emoji": "🥛", "name": "Milch" },
+        { "emoji": "🐓", "name": "Hahn" },
+        { "emoji": "🌳", "name": "Baum" }
+      ],
+      "fact": "Kuh und Schuh! Und wie macht die Kuh? Muh!"
+    },
+    {
+      "id": "rhyme-hahn-zahn",
+      "type": "rhyme",
+      "level": 2,
+      "prompt": "Welches Wort reimt sich auf Hahn?",
+      "word": { "emoji": "🐓", "name": "Hahn" },
+      "answer": { "emoji": "🦷", "name": "Zahn" },
+      "wrong": [{ "emoji": "🥚", "name": "Ei" }, { "emoji": "👂", "name": "Ohr" }, { "emoji": "🍞", "name": "Brot" }],
+      "fact": "Hahn und Zahn reimen sich. Ein Hahn hat aber keine Zähne."
+    },
+    {
+      "id": "noise-kuh",
+      "type": "noise",
+      "level": 1,
+      "prompt": "Horcht! Welches Tier ruft da?",
+      "spoken": "Horcht! Welches Tier ruft da? Muh, muh!",
+      "noise": "Muh, muh!",
+      "answer": { "emoji": "🐄", "name": "Kuh" },
+      "wrong": [{ "emoji": "🐱", "name": "Katze" }, { "emoji": "🐦", "name": "Vogel" }],
+      "fact": "Eine Kuh frisst Gras und gibt Milch."
+    },
+    {
+      "id": "noise-hahn",
+      "type": "noise",
+      "level": 1,
+      "prompt": "Wer weckt denn da den Bauernhof?",
+      "spoken": "Wer weckt denn da den Bauernhof? Kikeriki!",
+      "noise": "Kikeriki!",
+      "answer": { "emoji": "🐓", "name": "Hahn" },
+      "wrong": [{ "emoji": "🐶", "name": "Hund" }, { "emoji": "🐸", "name": "Frosch" }],
+      "fact": "Der Hahn kräht oft schon, bevor die Sonne aufgeht."
+    },
+    {
+      "id": "noise-feuerwehr",
+      "type": "noise",
+      "level": 2,
+      "prompt": "Wer kommt denn da angefahren?",
+      "spoken": "Wer kommt denn da angefahren? Tatü, tata!",
+      "noise": "Tatü, tata!",
+      "answer": { "emoji": "🚒", "name": "Feuerwehrauto" },
+      "wrong": [
+        { "emoji": "🚲", "name": "Fahrrad" },
+        { "emoji": "🚂", "name": "Lokomotive" },
+        { "emoji": "🚜", "name": "Traktor" }
+      ],
+      "fact": "Hört ihr die Feuerwehr, machen alle schnell Platz."
+    },
+    {
+      "id": "dots-haus",
+      "type": "dots",
+      "level": 1,
+      "prompt": "Verbindet die Punkte: eins, zwei, drei!",
+      "figure": "house",
+      "fact": "Ein Haus! Viele Schnecken tragen ihres immer mit sich."
+    },
+    {
+      "id": "dots-fisch",
+      "type": "dots",
+      "level": 2,
+      "prompt": "Was wird das? Verbindet die Punkte!",
+      "figure": "fish",
+      "fact": "Ein Fisch! Fische schlafen mit offenen Augen."
+    },
+    {
+      "id": "dots-stern",
+      "type": "dots",
+      "level": 2,
+      "prompt": "Folgt den Zahlen von Punkt zu Punkt!",
+      "figure": "star",
+      "fact": "Ein Stern! Am Himmel gibt es mehr Sterne, als man zählen kann."
+    },
+    {
+      "id": "trace-l",
+      "type": "trace",
+      "level": 1,
+      "prompt": "Fahrt mit dem Finger das L nach!",
+      "glyph": "L",
+      "fact": "L wie Löwe und Löffel."
+    },
+    {
+      "id": "trace-a",
+      "type": "trace",
+      "level": 1,
+      "prompt": "Malt mit dem Finger das A nach!",
+      "glyph": "A",
+      "fact": "Das A sieht aus wie ein spitzes Dach."
+    },
+    {
+      "id": "trace-drei",
+      "type": "trace",
+      "level": 2,
+      "prompt": "Könnt ihr die Drei nachmalen? Nehmt den Finger!",
+      "glyph": "3",
+      "fact": "Die Drei hat zwei runde Bäuche."
+    },
+    {
+      "id": "yesno-fisch-wasser",
+      "type": "yesno",
+      "level": 1,
+      "prompt": "Stimmt das? Fische leben im Wasser.",
+      "pic": { "emoji": "🐠", "name": "Fisch" },
+      "correct": true,
+      "fact": "Ja, Fische können sogar unter Wasser atmen."
+    },
+    {
+      "id": "yesno-schnecke-auto",
+      "type": "yesno",
+      "level": 1,
+      "prompt": "Stimmt das? Eine Schnecke ist schneller als ein Auto.",
+      "pic": { "emoji": "🐌", "name": "Schnecke" },
+      "correct": false,
+      "fact": "Nein, Schnecken kriechen ganz langsam."
+    },
+    {
+      "id": "yesno-milch-kaese",
+      "type": "yesno",
+      "level": 2,
+      "prompt": "Stimmt das? Aus Milch kann man Käse machen.",
+      "pic": { "emoji": "🥛", "name": "Milch" },
+      "correct": true,
+      "fact": "Ja, Käse wird aus Milch gemacht."
+    }
+  ]
+}
