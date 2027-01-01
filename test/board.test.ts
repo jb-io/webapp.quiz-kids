@@ -48,10 +48,12 @@ test('jitter: stays within its reach', () => {
   for (const { x, y } of jitter(50, createRng(7), 0.08)) assert.ok(Math.abs(x) <= 0.08 && Math.abs(y) <= 0.08);
 });
 
-test('countWord: written out up to ten', () => {
+test('countWord: written out up to twenty', () => {
   assert.equal(countWord(1), 'eins');
   assert.equal(countWord(10), 'zehn');
-  assert.equal(countWord(11), '11');
+  assert.equal(countWord(12), 'zwölf');
+  assert.equal(countWord(20), 'zwanzig');
+  assert.equal(countWord(21), '21');
 });
 
 test('memory: every picture twice, same seed same cards', () => {

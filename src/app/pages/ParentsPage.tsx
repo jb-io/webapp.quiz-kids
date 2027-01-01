@@ -3,16 +3,19 @@ import type { ChangeEvent, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
 import { normalizeCatalog } from '../../core/catalog.ts';
+import { levelNote, maxLevel } from '../../core/difficulty.ts';
 import { QUESTION_TYPES, TYPE_LABELS } from '../../core/labels.ts';
 import { VOICE_TEST } from '../../core/spoken.ts';
-import { LENGTHS, LEVELS } from '../../core/storage.ts';
-import type { Catalog, Question, QuestionType } from '../../core/types.ts';
+import { LENGTHS, LEVELS, TYPE_LEVELS } from '../../core/storage.ts';
+import type { Catalog, Question, QuestionType, TypeLevel } from '../../core/types.ts';
 import { IconDown, IconDownload, IconHome, IconPlay, IconSpeaker, IconTrash, IconUpload } from '../components/Icons.tsx';
 import { hush, say, useGermanVoice } from '../components/speech.ts';
 import { useStore } from '../state/StateProvider.tsx';
 import { useParentsView } from './ParentsLayout.tsx';
 
 const LEVEL_NAMES = { 0: 'Gemischt', 1: 'Nur leichte', 2: 'Nur schwere' } as const;
+/** 0: no level of its own. */
+const TYPE_LEVEL_NAMES = { 0: 'Wie oben', 1: 'Leicht', 2: 'Schwer', 3: 'Sehr schwer', 4: 'Profi' } as const;
 
 const questions = (n: number) => (n === 1 ? '1 Frage' : `${n} Fragen`);
 
@@ -83,11 +86,15 @@ function Games() {
     lastTried.current = null;
   }, [lastTried]);
 
-  const { disabledTypes, disabledIds } = settings;
+  const { disabledTypes, disabledIds, typeLevels } = settings;
   const active = catalog.questions.filter((q) => !disabledTypes.includes(q.type) && !disabledIds.includes(q.id)).length;
   const toggleType = (type: QuestionType, on: boolean) => changeSettings({
     disabledTypes: on ? disabledTypes.filter((t) => t !== type) : [...disabledTypes, type],
   });
+  const setLevel = (type: QuestionType, level: TypeLevel | 0) => {
+    const { [type]: _, ...others } = typeLevels;
+    changeSettings({ typeLevels: level === 0 ? others : { ...others, [type]: level } });
+  };
   const toggleQuestion = (id: string, on: boolean) => changeSettings({
     disabledIds: on ? disabledIds.filter((other) => other !== id) : [...disabledIds, id],
   });
@@ -95,22 +102,27 @@ function Games() {
   return (
     <section className="settings-panel">
       <h2>Spielarten und Fragen</h2>
-      <p className="note">{active} von {catalog.questions.length} Fragen sind eingeschaltet. Antippen einer Spielart zeigt ihre Fragen.</p>
+      <p className="note">{active} von {catalog.questions.length} Fragen sind eingeschaltet. Antippen einer Spielart zeigt ihre Schwierigkeit und ihre Fragen.</p>
       <ul ref={list} className="type-list">
         {QUESTION_TYPES.map((type) => {
           const own = catalog.questions.filter((q) => q.type === type);
           if (own.length === 0) return null;
           const { name, emoji } = TYPE_LABELS[type];
           const on = !disabledTypes.includes(type);
+          const level = typeLevels[type] ?? 0;
           return (
             <li key={type} className={on ? '' : 'off'}>
               <details
                 open={openTypes.current.has(type)}
                 onToggle={(event) => { if (event.currentTarget.open) openTypes.current.add(type); else openTypes.current.delete(type); }}
               >
-                <summary><span className="emoji">{emoji}</span> <strong>{name}</strong> <span className="note">{questions(own.length)}</span> <IconDown /></summary>
+                <summary><span className="emoji">{emoji}</span> <strong>{name}</strong> <span className="note">{questions(own.length)}{level > 0 && ` · ${TYPE_LEVEL_NAMES[level]}`}</span> <IconDown /></summary>
+                <Choice
+                  label="Schwierigkeit" group={`Schwierigkeit ${name}`} note={levelNote(type)} value={level} onChange={(next) => setLevel(type, next)}
+                  options={([0, ...TYPE_LEVELS] as const).filter((value) => value <= maxLevel(type)).map((value) => ({ value, name: TYPE_LEVEL_NAMES[value] }))}
+                />
                 <ul>
-                  {own.map((q) => <QuestionRow key={q.id} question={q} on={!disabledIds.includes(q.id)} onChange={(next) => toggleQuestion(q.id, next)} onTry={() => { lastTried.current = q.id; }} />)}
+                  {own.map((q) => <QuestionRow key={q.id} question={q} raised={level > 2} on={!disabledIds.includes(q.id)} onChange={(next) => toggleQuestion(q.id, next)} onTry={() => { lastTried.current = q.id; }} />)}
                 </ul>
               </details>
               <Switch label={`${name} einschalten`} on={on} onChange={(next) => toggleType(type, next)} />
@@ -122,10 +134,15 @@ function Games() {
   );
 }
 
-function QuestionRow({ question, on, onChange, onTry }: { question: Question; on: boolean; onChange: (on: boolean) => void; onTry: () => void }) {
+function QuestionRow({ question, raised, on, onChange, onTry }: {
+  question: Question;
+  /** Played harder than it is in the catalog, so its own level says nothing. */
+  raised: boolean;
+  on: boolean; onChange: (on: boolean) => void; onTry: () => void;
+}) {
   return (
     <li data-id={question.id} className={on ? '' : 'off'}>
-      <span className="grow">{question.prompt} <span className="note">{question.level === 1 ? 'leicht' : 'schwer'}</span></span>
+      <span className="grow">{question.prompt} {!raised && <span className="note">{question.level === 1 ? 'leicht' : 'schwer'}</span>}</span>
       <Link to={`/eltern/frage/${encodeURIComponent(question.id)}`} className="btn" onClick={onTry} aria-label={`Ausprobieren: ${question.prompt}`}><IconPlay /> Ausprobieren</Link>
       <Switch label={`Frage einschalten: ${question.prompt}`} on={on} onChange={onChange} />
     </li>
@@ -207,12 +224,15 @@ function Row({ label, note, warn = false, children }: { label: string; note?: st
   );
 }
 
-function Choice<T extends number>({ label, value, options, onChange }: {
-  label: string; value: T; options: { value: T; name: string }[]; onChange: (value: T) => void;
+function Choice<T extends number>({ label, group = label, note, value, options, onChange }: {
+  label: string;
+  /** Tells several choices with the same label apart. */
+  group?: string;
+  note?: string; value: T; options: { value: T; name: string }[]; onChange: (value: T) => void;
 }) {
   return (
-    <Row label={label}>
-      <div className="choice" role="group" aria-label={label}>
+    <Row label={label} note={note}>
+      <div className="choice" role="group" aria-label={group}>
         {options.map((o) => <button key={o.value} type="button" aria-pressed={o.value === value} onClick={() => onChange(o.value)}>{o.name}</button>)}
       </div>
     </Row>

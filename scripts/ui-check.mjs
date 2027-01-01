@@ -16,6 +16,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+import { maxLevel } from '../src/core/difficulty.ts';
 import { QUESTION_TYPES, TYPE_LABELS } from '../src/core/labels.ts';
 import { STICKERS } from '../src/core/round.ts';
 import { readPack } from '../src/core/voicepack.ts';
@@ -202,6 +203,38 @@ function part(chrome, name) {
     }
     noErrors(`${width}x${height}`);
     return `${mine.length} Fragen passen, ${played.length} gelöst, Tippziele ab ${MIN_TAP}px`;
+  }
+
+  /** Levels beyond the catalog: more things on the same stage. */
+  async function levels(width, height, share, of) {
+    await chrome.view(width, height, { touch: true });
+    const all = [...onePerType.filter(({ type }) => maxLevel(type) > 2 && type !== 'number'), ...['count', 'hear'].map((mode) => ofType('number').find((q) => q.mode === mode))];
+    const mine = shareOf(all, share, of);
+    const things = {
+      memory: ['.card', 16, 20], slide: ['.slide-tile', 8, 8], jigsaw: ['.jigsaw-piece', 12, 16], compare: ['.meadow', 2, 2],
+      maze: ['.maze-pebbles', 54, 77],
+    };
+    for (const question of mine) {
+      for (const level of [3, 4]) {
+        const what = `${question.id}, Stufe ${level} bei ${width}x${height}`;
+        const settings = { typeLevels: { [question.type]: level } };
+        // Other seeds bring other numbers.
+        if (['number', 'add', 'compare'].includes(question.type)) {
+          for (const seed of [1, 2, 3, 4, 5, 6]) { await show(question, { settings, seed }); await fits(`${what}, seed ${seed}`); }
+        }
+        await show(question, { settings });
+        await shot(`level${level}-${width}x${height}-${question.id}`, 500);
+        await fits(what);
+        if (things[question.type]) {
+          const [selector, ...counts] = things[question.type];
+          assert.equal(await chrome.evaluate(`document.querySelectorAll('${selector}').length`), counts[level - 3], what);
+        }
+        await play(question);
+        await fits(`${what}, gelöst`);
+      }
+    }
+    noErrors(`Stufen ${width}x${height}`);
+    return `${mine.length} Fragen auf zwei höheren Stufen passen und sind gelöst`;
   }
 
   /** The children turn the tablet in the middle of a task. */
@@ -536,23 +569,37 @@ function part(chrome, name) {
     await chrome.tap(labelled('Töne'));
     await chrome.tap(labelled('Automatisch vorlesen'));
     await chrome.tap(labelled('Uhr stellen einschalten'));
-    assert.deepEqual(await stored('settings'), { length: 12, level: 1, sound: false, autoSpeak: false, disabledTypes: ['clock'], disabledIds: [] });
+    await chrome.tap(`[...document.querySelectorAll('summary')].find((s) => s.textContent.includes(${JSON.stringify(TYPE_LABELS.maze.name)}))`);
+    await chrome.until(`${labelled('Schwierigkeit Labyrinth')}.getBoundingClientRect().height > 0`);
+    await chrome.tap(`[...${labelled('Schwierigkeit Labyrinth')}.children].find((b) => b.textContent === 'Profi')`);
+    await shot('parents-2b-level', 300);
+    assert.ok(await chrome.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Elternbereich läuft seitlich über');
+    assert.deepEqual(await stored('settings'), { length: 12, level: 1, typeLevels: { maze: 4 }, sound: false, autoSpeak: false, disabledTypes: ['clock'], disabledIds: [] });
     // The way out locks the area again.
     await chrome.tap(button('Zum Spiel'));
     await chrome.until(onPage('#/'));
     await chrome.tap(labelled('Elternbereich'));
     await chrome.until($('[data-gate]'));
     await enter();
-    await chrome.until(`${pressed('Aufgaben pro Runde', '12')} && ${pressed('Schwierigkeit', 'Nur leichte')} && !(${on('Töne')}) && !(${on('Automatisch vorlesen')}) && !(${on('Uhr stellen einschalten')})`);
+    await chrome.until(`${pressed('Aufgaben pro Runde', '12')} && ${pressed('Schwierigkeit', 'Nur leichte')} && ${pressed('Schwierigkeit Labyrinth', 'Profi')} && !(${on('Töne')}) && !(${on('Automatisch vorlesen')}) && !(${on('Uhr stellen einschalten')})`);
     await open('#/');
     await chrome.tap($('.go'));
     await chrome.until($('.game-page'));
     const round = await stored('round');
     const chosen = round.ids.map((id) => questions.find((q) => q.id === id));
     assert.equal(chosen.length, 12);
-    assert.ok(chosen.every((q) => q.level === 1 && q.type !== 'clock'), 'nur leichte Fragen, keine Uhr');
+    assert.ok(chosen.every((q) => (q.level === 1 || q.type === 'maze') && q.type !== 'clock'), 'nur leichte Fragen außer im Labyrinth, keine Uhr');
     await open('#/spiele');
     await chrome.until(`document.querySelectorAll('.game').length === ${QUESTION_TYPES.length - 1} && !${$('[data-type="clock"]')}`);
+
+    // Trying out shows the chosen level, "as above" takes it back.
+    await enter();
+    await chrome.evaluate('location.hash = "#/eltern/frage/maze-maus-kaese"');
+    await chrome.until("document.querySelectorAll('.maze-pebbles').length === 77");
+    await enter();
+    await chrome.tap(`[...document.querySelectorAll('summary')].find((s) => s.textContent.includes(${JSON.stringify(TYPE_LABELS.maze.name)}))`);
+    await chrome.tap(`[...${labelled('Schwierigkeit Labyrinth')}.children].find((b) => b.textContent === 'Wie oben')`);
+    assert.deepEqual((await stored('settings')).typeLevels, {});
 
     // Try out a question: no star, and the list stays as it was.
     await enter();
@@ -901,7 +948,7 @@ function part(chrome, name) {
     return 'ganze Runde bei vollem und gesperrtem Speicher, beschädigte Einträge, Bildschirm bleibt an';
   }
 
-  return { catalog, sizes, turn, mouse, hints, fingers, flow, parents, offline, speech, device };
+  return { catalog, sizes, levels, turn, mouse, hints, fingers, flow, parents, offline, speech, device };
 }
 
 /**
@@ -996,6 +1043,7 @@ const PARTS = {
   speech: split('speech', 3, (p, i, of) => p.speech(i, of)),
   sizes: [[1180, 740], [1366, 1024], [800, 1180]].flatMap(([w, h]) => split(`sizes ${w}x${h}`, 2, (p, i, of) => p.sizes(w, h, i, of))),
   catalog: split('catalog', 6, (p, i, of) => p.catalog(i, of)),
+  levels: [[1280, 800], [1180, 740], [800, 1180]].flatMap(([w, h]) => split(`levels ${w}x${h}`, 2, (p, i, of) => p.levels(w, h, i, of))),
   turn: [{ run: (p) => p.turn() }],
   mouse: [{ view: [1280, 800], run: (p) => p.mouse() }],
   hints: [{ run: (p) => p.hints() }],

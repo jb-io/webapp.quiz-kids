@@ -30,14 +30,14 @@ beforeEach(() => {
 });
 
 test('an empty browser yields the defaults', () => {
-  assert.deepEqual(loadSettings(), { length: 8, level: 0, sound: true, autoSpeak: true, disabledTypes: [], disabledIds: [] });
+  assert.deepEqual(loadSettings(), { length: 8, level: 0, typeLevels: {}, sound: true, autoSpeak: true, disabledTypes: [], disabledIds: [] });
   assert.equal(loadRound(questions), null);
   assert.deepEqual(loadProgress(), emptyProgress());
   assert.equal(loadCatalog(), null);
 });
 
 test('everything survives saving and loading', () => {
-  const settings: Settings = { length: 12, level: 2, sound: false, autoSpeak: false, disabledTypes: ['add', 'maze'], disabledIds: ['x'] };
+  const settings: Settings = { length: 12, level: 2, typeLevels: { maze: 4, clock: 1 }, sound: false, autoSpeak: false, disabledTypes: ['add', 'maze'], disabledIds: ['x'] };
   const progress = { solved: { a: 2 }, stars: 2, stickers: [STICKERS[0].emoji, STICKERS[0].emoji] };
   assert.ok(saveSettings(settings) && saveRound(round) && saveProgress(progress) && saveCatalog(catalog));
   assert.deepEqual(new Set(loadSettings().disabledTypes), new Set(settings.disabledTypes));
@@ -65,8 +65,10 @@ test('unreadable JSON never throws', () => {
 });
 
 test('wrong values fall back one by one', () => {
-  put(SETTINGS_KEY, { length: 7, level: 2, sound: 'yes', disabledTypes: ['add', 'nonsense'], disabledIds: [1, 'a'] });
-  assert.deepEqual(loadSettings(), { ...defaultSettings(), level: 2, disabledTypes: ['add'], disabledIds: ['a'] });
+  put(SETTINGS_KEY, { length: 7, level: 2, typeLevels: { maze: 5, clock: 3, slide: 3, nonsense: 1 }, sound: 'yes', disabledTypes: ['add', 'nonsense'], disabledIds: [1, 'a'] });
+  assert.deepEqual(loadSettings(), { ...defaultSettings(), level: 2, typeLevels: { slide: 3 }, disabledTypes: ['add'], disabledIds: ['a'] });
+  put(SETTINGS_KEY, { typeLevels: 'maze' });
+  assert.deepEqual(loadSettings(), defaultSettings());
   put(PROGRESS_KEY, { solved: { a: 1, b: -1, c: 'x' }, stars: 1.5, stickers: ['🦁', 'nonsense', 3] });
   assert.deepEqual(loadProgress(), { solved: { a: 1 }, stars: 0, stickers: ['🦁'] });
   for (const raw of [[], 5, 'text']) {

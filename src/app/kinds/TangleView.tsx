@@ -13,7 +13,7 @@ const RUN_MS = 2600;
 const STEP = 4;
 
 export default function TangleView({ question, seed, done, hint, onSolved, onMistake, say }: KindProps<TangleQuestion>) {
-  const { heroes, goal, answer } = question;
+  const { heroes, goal, answer, knots } = question;
   const count = heroes.length;
   const [stage, { width, height }] = useSize<HTMLDivElement>();
   const [tried, setTried] = useState<readonly number[]>([]);
@@ -24,7 +24,7 @@ export default function TangleView({ question, seed, done, hint, onSolved, onMis
   const runner = useRef<HTMLSpanElement>(null);
   const solved = useOnce(onSolved);
 
-  const { lanes } = useMemo(() => buildTangle(count, answer, question.seed), [count, answer, question.seed]);
+  const { lanes } = useMemo(() => buildTangle(count, answer, question.seed, knots), [count, answer, question.seed, knots]);
   const ends = useMemo(() => {
     const others = shuffle(DEAD_ENDS, createRng(question.seed));
     return heroes.map((_, i) => (i === answer ? goal : others[i]));

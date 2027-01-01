@@ -13,6 +13,7 @@ export interface Tangle {
   lanes: number[][];
 }
 
+/** So many points where lines can change their lane, both ends included. */
 const KNOTS = 5;
 
 /** All ways to swap neighbours at the same time, at least one pair. */
@@ -31,14 +32,14 @@ function swaps(count: number): number[][] {
  * stays readable. Every pair of neighbouring lanes crosses somewhere, so no part
  * lies apart, and the searched line ends in another lane than it starts.
  */
-export function buildTangle(count: number, answer: number, seed: number): Tangle {
+export function buildTangle(count: number, answer: number, seed: number, knots = KNOTS): Tangle {
   const rng = createRng(seed);
   const ways = swaps(count);
   for (;;) {
     const lanes = Array.from({ length: count }, (_, i) => [i]);
     let last: number[] | null = null;
     const crossed = new Set<number>();
-    for (let knot = 1; knot < KNOTS; knot += 1) {
+    for (let knot = 1; knot < knots; knot += 1) {
       const swap: number[] = shuffle(ways.filter((w) => w !== last), rng)[0];
       last = swap;
       swap.forEach((lane) => crossed.add(lane));
@@ -48,7 +49,7 @@ export function buildTangle(count: number, answer: number, seed: number): Tangle
       }
     }
     const mine = lanes[answer];
-    if (crossed.size === count - 1 && mine[KNOTS - 1] !== mine[0]) return { lanes };
+    if (crossed.size === count - 1 && mine[knots - 1] !== mine[0]) return { lanes };
   }
 }
 

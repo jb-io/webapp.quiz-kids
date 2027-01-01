@@ -67,7 +67,8 @@ export function jitter(count: number, rng: Rng, reach = 0.08): { x: number; y: n
 
 /* ----------------------------------------------------------------- spoken */
 
-const COUNT_WORDS = ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn'];
+const COUNT_WORDS = ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn',
+  'elf', 'zwölf', 'dreizehn', 'vierzehn', 'fünfzehn', 'sechzehn', 'siebzehn', 'achtzehn', 'neunzehn', 'zwanzig'];
 
 /** Written out: voices read single digits less reliably. */
 export function countWord(n: number): string {

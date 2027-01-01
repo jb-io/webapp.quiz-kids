@@ -66,6 +66,18 @@ Der Reglerknopf oben rechts auf der Startseite führt zum Elternbereich. Davor s
 
 - Aufgaben pro Runde (5, 8 oder 12), Schwierigkeit, Töne, automatisches Vorlesen, Stimme testen
 - Spielarten und einzelne Fragen ausschalten oder ausprobieren
+- Schwierigkeit je Spielart: eine Spielart antippen und „Leicht“ oder „Schwer“ wählen. Acht Spielarten können mehr:
+
+  | Spielart | Sehr schwer | Profi |
+  |---|---|---|
+  | Schiebepuzzle | 9 Felder, 10 Züge | 9 Felder, 16 Züge |
+  | Labyrinth | 9 × 6 Felder | 11 × 7 Felder |
+  | Paare finden | 8 Paare | 10 Paare |
+  | Zahlen finden, Zusammenzählen | 11 bis 15 | 16 bis 20 |
+  | Mehr oder weniger | bis 10, nur eins Unterschied | bis 15, nur eins Unterschied |
+  | Puzzle | 12 Teile | 16 Teile |
+  | Fadensalat | 5 Kreuzungsstellen | 8 Kreuzungsstellen |
+
 - Fragenkatalog als JSON speichern, einen eigenen laden, zum mitgelieferten zurückkehren
 - Sterne und Sticker löschen
 
@@ -100,7 +112,7 @@ Alle Fragen stehen in `src/catalog/katalog.json`, die Felder jeder Spielart erkl
 ```
 
 `prompt` wird angezeigt und vorgelesen, `spoken` ersetzt ihn beim Vorlesen, `fact` hören die Kinder nach der Lösung.
-`level` 1 ist leicht, 2 schwerer. `npm run check:catalog` prüft den Katalog, `npm run check:catalog -- datei.json` einen eigenen.
+`level` 1 ist leicht, 2 schwerer; die Stufen „Sehr schwer“ und „Profi“ baut die App selbst daraus (`src/core/difficulty.ts`). `npm run check:catalog` prüft den Katalog, `npm run check:catalog -- datei.json` einen eigenen.
 
 Danach nimmt `npm run voice` die neuen Texte auf (Linux, `ffmpeg`; lädt beim ersten Mal rund 140 MB) und legt sie in
 `src/voice/fips.bin` ab.

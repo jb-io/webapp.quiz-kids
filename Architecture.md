@@ -1,6 +1,6 @@
 # Architektur — webapp.quiz-kids
 
-Stand: 2026-12-31 · React + TypeScript auf framework-freiem Kern
+Stand: 2027-01-01 · React + TypeScript auf framework-freiem Kern
 
 Diese Datei hält die tragenden Entscheidungen fest und wird bei jeder Architekturänderung mit aktualisiert.
 Aufbau und Werkzeuge folgen `webapp.quiz`, es gibt aber keine Abhängigkeit dorthin.
@@ -27,13 +27,15 @@ Nicht-Ziel: Wettbewerb, Zeitdruck, Punktabzug, Konten, Server, Frageneditor.
 | A9 | **Prüfbare Lösung im DOM** (Abschnitt 4) | `check:ui` spielt den ganzen Katalog mit echten Touch-Ereignissen durch | Die Attribute sind Teil des Vertrags |
 | A10 | **Die Runde rückt beim Lösen vor, nicht bei „Weiter“** (`core/round.ts`); Überspringen tauscht die Aufgabe aus | Neu laden darf keinen Stern kosten und keinen doppelt geben; ein Kind darf nie feststecken | Gibt es keinen Ersatz, wird die Runde kürzer |
 | A11 | **Klicks bei mehreren Fingern** erzeugt `components/touch.ts` | Browser senden `click` nur für den ersten Finger, hier tippen aber mehrere Kinder zugleich | Gilt für `button`, `a` und `[data-drop]`. Ersatzklicks tragen `detail: 1` |
-| A12 | **Fips spricht mit Aufnahmen** (`src/voice/fips.bin`, erzeugt von `npm run voice` mit Piper und der freien Stimme „Thorsten“, CC0). Die Gerätestimme liest nur Texte ohne Aufnahme | Gerätestimmen klingen je nach Tablet blechern oder fehlen; alle Sätze der App stehen vorher fest | Jeder Satz muss über `spokenTexts()` in `core/spoken.ts` auffindbar sein, `test/voice.test.ts` meldet fehlende. Eigene Kataloge klingen gemischt. Eine Datei statt 564: ein Abruf, und der Service Worker übernimmt sie bei Updates aus dem alten Cache. Kommt sie beim ersten Besuch nicht binnen 4 s, spricht das Gerät |
+| A12 | **Fips spricht mit Aufnahmen** (`src/voice/fips.bin`, erzeugt von `npm run voice` mit Piper und der freien Stimme „Thorsten“, CC0). Die Gerätestimme liest nur Texte ohne Aufnahme | Gerätestimmen klingen je nach Tablet blechern oder fehlen; alle Sätze der App stehen vorher fest | Jeder Satz muss über `spokenTexts()` in `core/spoken.ts` auffindbar sein, `test/voice.test.ts` meldet fehlende. Eigene Kataloge klingen gemischt. Eine Datei statt Hunderter: ein Abruf, und der Service Worker übernimmt sie bei Updates aus dem alten Cache. Kommt sie beim ersten Besuch nicht binnen 4 s, spricht das Gerät |
+| A13 | **Schwierigkeit je Spielart** (`typeLevels`): 1 und 2 wählen Fragen des Katalogs aus, 3 und 4 bauen jede Frage der Spielart beim Spielen schwerer um (`raise()` in `core/difficulty.ts`) | Der Katalog hat nur wenige Fragen je Spielart; so reichen die höheren Stufen für alle, auch für eigene Kataloge | Gleicher Seed, gleiche Frage; Runde und Fortschritt kennen nur die id. Nur Spielarten aus Zahlen und Größen haben Stufe 3 und 4. Nennt ein Text die geänderten Zahlen, ersetzt ihn `raise()`, jeder Ersatz steht in `spokenTexts()` |
 
 ## 3. Aufbau
 
 ```
 src/core/          pure Logik: types.ts zuerst lesen
                    draw.ts, path.ts: SVG-Bausteine und Linien; board.ts: Raster und Anordnung
+                   difficulty.ts: Stufen über den Katalog hinaus (A13)
                    spoken.ts: alles, was gesprochen wird; voicepack.ts: Format der Aufnahmen (A12)
 src/voice/         fips.bin, erzeugt von scripts/voice.mjs
 src/catalog/       katalog.json, 100 Fragen (A6)

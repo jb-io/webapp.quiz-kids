@@ -32,11 +32,11 @@ interface HeapProps {
   counting?: ReturnType<typeof useCounting>;
 }
 
-/** Loosely spread, but in rows of at most five. */
+/** Loosely spread, in rows of at most five, twice as many for large heaps. */
 export function Heap({ id, pic, count, room = count, seed, max = 230, fives, counting }: HeapProps) {
   const offsets = useMemo(() => jitter(count, createRng(seedFor(seed, id))), [count, seed, id]);
   return (
-    <Grid count={room} max={max} minCols={fives ? 5 : undefined} maxCols={5} gapShare={0.008} className="heap">
+    <Grid count={room} max={max} minCols={fives ? 5 : undefined} maxCols={room > 10 ? 10 : 5} gapShare={0.008} className="heap">
       {offsets.map(({ x, y }, i) => {
         const key = `${id}${i}`;
         const place = vars({ '--dx': x, '--dy': y });

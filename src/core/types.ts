@@ -3,6 +3,8 @@
  *
  * The players are four to five years old and cannot read: every text is read
  * aloud, every picture has a spoken name.
+ *
+ * Limits in the comments apply to the catalog; `difficulty.ts` goes beyond them.
  */
 
 /** A picture the children see (`emoji`) and hear (`name`). */
@@ -213,6 +215,8 @@ export interface TangleQuestion extends QuestionBase {
   /** Index into `heroes`. */
   answer: number;
   seed: number;
+  /** Number of crossings plus one; only set by `difficulty.ts`. */
+  knots?: number;
 }
 
 /** Connect the numbered dots in order. */
@@ -262,11 +266,16 @@ export interface Catalog {
   questions: Question[];
 }
 
+/** 1 and 2: only these questions of the catalog. 3 and 4: all of them, made harder by `difficulty.ts`. */
+export type TypeLevel = 1 | 2 | 3 | 4;
+
 export interface Settings {
   /** Questions per round. */
   length: 5 | 8 | 12;
   /** 1: only easy ones, 2: only harder ones, 0: mixed. */
   level: 0 | 1 | 2;
+  /** Types with a level of their own; it replaces `level`. */
+  typeLevels: Partial<Record<QuestionType, TypeLevel>>;
   sound: boolean;
   /** Reads every prompt aloud without being asked. */
   autoSpeak: boolean;

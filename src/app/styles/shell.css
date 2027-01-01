@@ -215,4 +215,8 @@ h1, h2 { font-weight: 600; line-height: 1.15; }
 .type-list details li { display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 5px 0; border-top: 1px solid var(--sunken); }
 .type-list .off summary > *, .type-list li.off > .grow { opacity: .5; }
 
+/* Next to the name there is no room for five choices on narrow screens. */
+.type-list .setting { flex-wrap: wrap; border-top: 1px solid var(--sunken); border-bottom: 0; }
+.type-list .setting > .grow { flex: 1 1 200px; }
+
 .try-title { flex: 1; font-size: 24px; font-weight: 600; }

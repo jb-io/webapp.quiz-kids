@@ -4,6 +4,7 @@
  * with the recordings. After a change: `npm run voice`.
  */
 import { countWord } from './board.ts';
+import { ADD_PROMPT, BIG_NUMBERS, MEMORY_PROMPT, bigNumberFact, hearPrompt } from './difficulty.ts';
 import { TYPE_LABELS } from './labels.ts';
 import { STICKERS } from './round.ts';
 import { DEAD_ENDS } from './tangle.ts';
@@ -56,7 +57,8 @@ export function spokenTexts(catalog: Catalog): string[] {
   return [...new Set([
     HELLO, NOTHING_LEFT, VOICE_TEST, CHOOSE, FINISHED, OPEN_CHEST, ...PRAISE, ...COMFORT,
     ...Object.values(TYPE_LABELS).map(({ name }) => name),
-    ...range(10).map((i) => countWord(i + 1)),
+    ...range(20).map((i) => countWord(i + 1)),
+    ADD_PROMPT, MEMORY_PROMPT, ...BIG_NUMBERS.flatMap((n) => [hearPrompt(n), bigNumberFact(n)]),
     ...range(12).flatMap((hour) => [timeWords(hour, 0), timeWords(hour, 30)]),
     ...range(STICKERS.length + 2).map(albumText),
     ...STICKERS.flatMap(({ name }) => [name, stickerText(name)]),

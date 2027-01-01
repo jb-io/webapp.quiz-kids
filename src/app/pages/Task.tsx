@@ -3,9 +3,10 @@
  * encouragement, praise. Knows no question type (Architecture.md, A4). Mount it
  * with a `key` per question.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 
+import { raise } from '../../core/difficulty.ts';
 import { promptText } from '../../core/spoken.ts';
 import type { Question } from '../../core/types.ts';
 import { encourage, praise } from '../components/cheers.ts';
@@ -17,6 +18,7 @@ import QuestionView from '../kinds/registry.tsx';
 import { useStore } from '../state/StateProvider.tsx';
 
 interface Props {
+  /** As it is in the catalog; the chosen level of its type is applied here. */
   question: Question;
   seed: number;
   /** Read aloud before the prompt. */
@@ -30,8 +32,10 @@ interface Props {
 const MISTAKES_UNTIL_HINT = 2;
 const ENCOURAGE_MS = 2600;
 
-export default function Task({ question, seed, intro, header, onSolved, onNext }: Props) {
-  const { settings: { autoSpeak }, sound } = useStore();
+export default function Task({ question: original, seed, intro, header, onSolved, onNext }: Props) {
+  const { settings: { autoSpeak, typeLevels }, sound } = useStore();
+  const level = typeLevels[original.type];
+  const question = useMemo(() => raise(original, level, seed), [original, level, seed]);
   const [mistakes, setMistakes] = useState(0);
   const [comfort, setComfort] = useState('');
   const [cheer, setCheer] = useState('');

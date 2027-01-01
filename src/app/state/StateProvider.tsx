@@ -99,7 +99,7 @@ export function StateProvider({ children }: { children: ReactNode }) {
         return sticker;
       },
       changeSettings(patch: Partial<Settings>) {
-        const rules = ['length', 'level', 'disabledTypes', 'disabledIds'].some((key) => key in patch);
+        const rules = ['length', 'level', 'typeLevels', 'disabledTypes', 'disabledIds'].some((key) => key in patch);
         commit({ settings: { ...latest.current.settings, ...patch }, ...(rules && { round: unfinishedRoundEnds() }) });
       },
       replaceCatalog(own: Catalog | null) {

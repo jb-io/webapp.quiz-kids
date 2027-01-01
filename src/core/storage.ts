@@ -4,9 +4,10 @@
  * defaults, so a damaged entry never keeps the children from playing.
  */
 import { normalizeCatalog } from './catalog.ts';
+import { maxLevel } from './difficulty.ts';
 import { QUESTION_TYPES } from './labels.ts';
 import { STICKERS } from './round.ts';
-import type { Catalog, Progress, Question, QuestionType, Round, Settings } from './types.ts';
+import type { Catalog, Progress, Question, QuestionType, Round, Settings, TypeLevel } from './types.ts';
 
 export const SETTINGS_KEY = 'quizkids-settings';
 export const ROUND_KEY = 'quizkids-round';
@@ -16,9 +17,10 @@ export const CATALOG_KEY = 'quizkids-catalog';
 
 export const LENGTHS: readonly Settings['length'][] = [5, 8, 12];
 export const LEVELS: readonly Settings['level'][] = [0, 1, 2];
+export const TYPE_LEVELS: readonly TypeLevel[] = [1, 2, 3, 4];
 
 export function defaultSettings(): Settings {
-  return { length: 8, level: 0, sound: true, autoSpeak: true, disabledTypes: [], disabledIds: [] };
+  return { length: 8, level: 0, typeLevels: {}, sound: true, autoSpeak: true, disabledTypes: [], disabledIds: [] };
 }
 
 export function emptyProgress(): Progress {
@@ -31,11 +33,20 @@ function normalizeSettings(raw: unknown): Settings {
   return {
     length: LENGTHS.find((n) => n === from.length) ?? defaults.length,
     level: LEVELS.find((n) => n === from.level) ?? defaults.level,
+    typeLevels: normalizeTypeLevels(from.typeLevels),
     sound: typeof from.sound === 'boolean' ? from.sound : defaults.sound,
     autoSpeak: typeof from.autoSpeak === 'boolean' ? from.autoSpeak : defaults.autoSpeak,
     disabledTypes: QUESTION_TYPES.filter((type) => Array.isArray(from.disabledTypes) && from.disabledTypes.includes(type)),
     disabledIds: strings(from.disabledIds),
   };
+}
+
+function normalizeTypeLevels(raw: unknown): Settings['typeLevels'] {
+  const from = asObject(raw);
+  return Object.fromEntries(QUESTION_TYPES.flatMap((type) => {
+    const level = TYPE_LEVELS.find((n) => n === from[type] && n <= maxLevel(type));
+    return level ? [[type, level]] : [];
+  }));
 }
 
 /** null if there is no round or it refers to questions that no longer exist. */

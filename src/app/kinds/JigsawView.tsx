@@ -52,11 +52,13 @@ function cut(cols: number, rows: number, seed: number): Piece[] {
 /** How large the pieces can be next to or below the frame. */
 function layout(width: number, height: number, cols: number, rows: number) {
   const beside = width > height * 1.15;
-  const frame = beside ? fit(width * 0.52, height - 8, 4 / 3) : fit(width - 8, height * 0.56, 4 / 3);
+  const count = cols * rows;
+  // Many pieces need more room beside the frame to stay large enough for a finger.
+  const [wide, high] = count > 12 ? [0.46, 0.48] : [0.52, 0.56];
+  const frame = beside ? fit(width * wide, height - 8, 4 / 3) : fit(width - 8, height * high, 4 / 3);
   const cell = { width: frame.width / cols, height: frame.height / rows };
   const tray = beside ? { width: width - frame.width - GAP, height } : { width, height: height - frame.height - GAP };
   const spare = 2 * OVERHANG * Math.min(cell.width, cell.height) + 6;
-  const count = cols * rows;
   let best = { columns: 1, scale: 0 };
   for (let columns = 1; columns <= count; columns += 1) {
     const lines = Math.ceil(count / columns);

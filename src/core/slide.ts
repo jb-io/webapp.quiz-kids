@@ -92,14 +92,24 @@ export function nextMove(board: Board, cols: number): number | null {
   return movable(board, cols).find((field) => movesLeft(push(board, field), cols) === left - 1) ?? null;
 }
 
-/** A board `moves` away from the solution, or a little less if the walk ends in a corner. */
+/** Walks can end in a corner from where every move leads back; then another one is tried. */
+const WALKS = 30;
+
+/** A board `moves` away from the solution, or less if the puzzle has none that far. */
 export function shuffled(cols: number, rows: number, moves: number, seed: number): Board {
   const rng = createRng(seed);
-  let board: Board = Array.from({ length: cols * rows }, (_, i) => i);
-  for (let step = 1; step <= moves; step += 1) {
-    const away = movable(board, cols).map((field) => push(board, field)).filter((b) => movesLeft(b, cols) === step);
-    if (!away.length) break;
-    board = away[Math.floor(rng() * away.length)];
+  let farthest: Board = [];
+  let reached = 0;
+  for (let walk = 0; walk < WALKS && reached < moves; walk += 1) {
+    let board: Board = Array.from({ length: cols * rows }, (_, i) => i);
+    let steps = 0;
+    while (steps < moves) {
+      const away = movable(board, cols).map((field) => push(board, field)).filter((b) => movesLeft(b, cols) === steps + 1);
+      if (!away.length) break;
+      board = away[Math.floor(rng() * away.length)];
+      steps += 1;
+    }
+    if (steps > reached) { farthest = board; reached = steps; }
   }
-  return board;
+  return farthest;
 }

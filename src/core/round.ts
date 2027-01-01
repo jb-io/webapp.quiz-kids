@@ -2,7 +2,7 @@
 import { createRng, shuffle } from './random.ts';
 import type { Pic, Question, QuestionType, Round, Settings } from './types.ts';
 
-export type Selection = Pick<Settings, 'level' | 'disabledTypes' | 'disabledIds'> & { only: QuestionType | null };
+export type Selection = Pick<Settings, 'level' | 'typeLevels' | 'disabledTypes' | 'disabledIds'> & { only: QuestionType | null };
 
 export type RoundOptions = Selection & {
   length: number;
@@ -12,8 +12,13 @@ export type RoundOptions = Selection & {
 };
 
 /** All questions that may appear with the current settings. */
-export function playable(questions: readonly Question[], { level, disabledTypes, disabledIds, only }: Selection): Question[] {
-  return questions.filter((q) => (level === 0 || q.level === level)
+export function playable(questions: readonly Question[], { level, typeLevels, disabledTypes, disabledIds, only }: Selection): Question[] {
+  const fits = (q: Question) => {
+    const wanted = typeLevels[q.type] ?? level;
+    // Beyond the catalog every question is made harder, the easy ones, too.
+    return wanted === 0 || wanted > 2 || q.level === wanted;
+  };
+  return questions.filter((q) => fits(q)
     && (only === null || q.type === only)
     && !disabledTypes.includes(q.type) && !disabledIds.includes(q.id));
 }
@@ -23,7 +28,7 @@ export function playable(questions: readonly Question[], { level, disabledTypes,
  * the beginning. The round gets shorter if there are too few questions.
  */
 export function createRound(questions: readonly Question[], options: RoundOptions): Round {
-  const { length, only, solved, seed } = options;
+  const { length, only, solved, seed, typeLevels } = options;
   const rng = createRng(seed);
   const times = (q: Question) => solved[q.id] ?? 0;
   const pool = shuffle(playable(questions, options), rng).sort((a, b) => times(a) - times(b));
@@ -37,7 +42,8 @@ export function createRound(questions: readonly Question[], options: RoundOption
   });
   const chosen = ranked.sort((a, b) => a.pass - b.pass).slice(0, length).map((r) => r.question);
 
-  const byLevel = shuffle(chosen, rng).sort((a, b) => a.level - b.level);
+  const level = (q: Question) => typeLevels[q.type] ?? q.level;
+  const byLevel = shuffle(chosen, rng).sort((a, b) => level(a) - level(b));
   return { ids: separateTypes(byLevel).map((q) => q.id), position: 0, seed, only };
 }
 

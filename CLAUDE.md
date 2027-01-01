@@ -15,7 +15,7 @@ npm run check:catalog                       # prüft src/catalog/katalog.json (o
 npm run voice                               # nimmt neue Sätze auf (src/voice/fips.bin); `-- --all` alles, dauert rund 10 Minuten
 npm run preview                             # dist/ ausliefern, nötig für die beiden nächsten
 npm run check:ui                            # spielt den ganzen Katalog im echten Chrome
-PARTS=flow,speech npm run check:ui          # nur einzelne Teile: catalog sizes turn mouse hints fingers flow parents offline speech device
+PARTS=flow,speech npm run check:ui          # nur einzelne Teile: catalog sizes levels turn mouse hints fingers flow parents offline speech device
 SHOTS=<ordner> npm run check:ui             # dazu Bilder jeder Aufgabe, am Anfang und gelöst
 BASE=<url> npm run check:ui                 # andere Adresse, z. B. die veröffentlichte Seite oder `npx vite --port 3120` (StrictMode)
 BROWSERS=8 npm run check:ui                  # mehr Browser gleichzeitig (Vorgabe 6), höchstens so viele wie Prozessorkerne
